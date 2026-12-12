@@ -13,7 +13,7 @@
   ];
   document.getElementById('feat').innerHTML = rows.map((r, i) => `
     <article class="feat${i % 2 ? ' flip' : ''}">
-      <div class="feat-media">${F[r.key] ? `<img src="${esc(F[r.key])}" alt="" loading="lazy">` : '<div class="c-ph"><img src="assets/mark-white.png" alt=""></div>'}</div>
+      <div class="feat-media">${F[r.key] ? `<img src="${esc(F[r.key])}" alt="" loading="lazy">` : '<div class="c-ph"></div>'}</div>
       <div class="feat-copy">
         <h3>${r.title}</h3>
         <p>${r.body}</p>

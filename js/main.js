@@ -103,7 +103,7 @@ function renderGallery() {
   const g = CFG.gallery || {};
   const v = g.video || {};
   const photos = (g.photos || []).slice(0, 6);
-  const mk = '<img src="assets/mark-white.png" alt="" class="ph-mark">';
+  const mk = '';
   const video = v.src
     ? `<figure class="g-tile g-video"><video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ''} controls playsinline preload="metadata"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`
     : `<figure class="g-tile g-video g-ph">${mk}<span class="play" aria-hidden="true"></span><figcaption>Video goes here</figcaption></figure>`;
