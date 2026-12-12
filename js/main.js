@@ -290,7 +290,7 @@ function renderMember() {
   box.innerHTML = `
     <div class="profile">${avatar(user)}<div><b>${esc(user.name)}</b><small>${esc(user.email)}</small></div></div>
     ${h.length ? `<ul class="history">${h.map((b, i) => `<li><span>${esc(b.items.map(id => item(id) ? item(id).name : id).join(', '))}<br><small>${esc(prettyDate(b.date))} · RM${Number(b.total)}</small></span><button type="button" data-rebook="${i}">Book again</button></li>`).join('')}</ul>` : '<span class="small">Your bookings will show here for quick re-booking.</span>'}
-    <button class="btn btn-line sm" type="button" id="signOut">Sign out</button>`;
+    <button class="btn btn-ghost sm" type="button" id="signOut">Sign out</button>`;
   $('#signOut').onclick = signOut;
 }
 
@@ -329,6 +329,7 @@ menu.addEventListener('click', () => {
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
 /* ---------- Init ---------- */
+if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" alt="Flax Hair Studio" class="arch-photo">`; }
 $('#fDate').min = todayLocal();
 $('#fPhone').value = store.get('flax.lastPhone', '') || '';
 if (user) $('#fName').value = user.name;

@@ -12,6 +12,10 @@ window.FLAX_CONFIG = {
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
   googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
 
+  // Hero photo shown inside the arch at the top of the page (portrait photo works best).
+  // Leave empty to show the Flax emblem. e.g. "assets/gallery/hero.jpg"
+  heroImage: "",
+
   // Gallery: put files in assets/gallery/ and write their paths here.
   // Photos: JPG or WebP, about 1200px wide. Leave src empty to show a placeholder.
   gallery: {
