@@ -169,3 +169,18 @@ input:focus,textarea:focus{background:var(--sand-3)}
 .out-pin b{font-size:18px}
 @media (max-width:900px){.outlet{grid-template-columns:minmax(0,1fr)}.out-map{min-height:240px}}
 .out-pin small{max-width:22em;padding:0 16px}
+
+/* Your barber */
+.bar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.bar-card{background:var(--sand-3);color:#000;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.bar-photo{aspect-ratio:4/5;background:radial-gradient(90% 80% at 70% 30%,#2b6a5a 0%,var(--green) 70%);display:grid;place-items:center;color:#fff;font-weight:600}
+.bar-photo img{width:100%;height:100%;object-fit:cover}
+.bar-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bar-body h3{margin:0;font-size:22px}
+.bar-body p{margin:0;color:#000}
+.bar-days{font-weight:600}
+.bar-body .btn{margin-top:auto;align-self:flex-start;background:var(--green);color:#fff;border-color:var(--green)}
+.bar-body .btn:hover{background:#000;border-color:#000}
+@media (max-width:560px){.bar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bar-body{padding:14px}.bar-body h3{font-size:18px}.bar-body .btn{font-size:13px;padding:10px 12px}}
+.bar-card.picked{outline:3px solid #fff;outline-offset:-3px}
+.bar-card.picked .btn{background:#000;border-color:#000}

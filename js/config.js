@@ -12,6 +12,18 @@ window.FLAX_CONFIG = {
   // Booking time slots (24-hour clock): first slot, last slot, minutes between slots.
   booking: { first: "12:00", last: "21:00", step: 30 },
 
+  // Barber roster. Update every month: change `month`, then each barber's name, photo, specialty and days.
+  // Photos go in assets/barbers/ (square or 4:5 works best). Remove a barber by deleting their line.
+  barbers: {
+    month: "December 2026",
+    list: [
+      { name: "Barber 1", photo: "", specialty: "Specialty, e.g. skin fades", days: "Working days, e.g. Mon to Fri" },
+      { name: "Barber 2", photo: "", specialty: "Specialty, e.g. beard and shave", days: "Working days, e.g. Wed to Sun" },
+      { name: "Barber 3", photo: "", specialty: "Specialty, e.g. long hair and scissors work", days: "Working days, e.g. Fri to Tue" },
+      { name: "Barber 4", photo: "", specialty: "Specialty, e.g. treatments and keratin", days: "Working days, e.g. Sat to Wed" }
+    ]
+  },
+
   // More outlets? Add them here and the booking form shows a dropdown, e.g.
   // outlets: [ { name: "Flax Hair Studio Wangsa Maju" }, { name: "Flax Hair Studio Setapak" } ],
   // Empty: the form uses the outlet below.

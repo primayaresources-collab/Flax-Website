@@ -157,7 +157,8 @@
             <label>Date<input id="fDate" name="date" type="date" required></label>
             <label>Time<select id="fTime" name="time" required><option value="">Choose a time</option></select></label>
           </div>
-          <label>Notes (optional)<textarea id="fNote" name="note" rows="2" placeholder="Style reference, barber preference…"></textarea></label>
+          <label id="barberWrap">Barber (optional)<select id="fBarber" name="barber"></select></label>
+          <label>Notes (optional)<textarea id="fNote" name="note" rows="2" placeholder="Style reference, anything we should know…"></textarea></label>
         </div>
         <div class="summary">
           <ul id="sumList"></ul>

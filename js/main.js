@@ -170,6 +170,7 @@ function buildMessage(b) {
     ...(b.outlet ? ['Outlet: ' + b.outlet] : []),
     'Date: ' + prettyDate(b.date),
     'Time: ' + prettyTime(b.time),
+    ...(b.barber ? ['Barber: ' + b.barber] : []),
     'Name: ' + b.name
   ];
   if (b.phone) lines.push('Phone: ' + b.phone);
@@ -186,6 +187,7 @@ async function submit(e) {
     date: $('#fDate').value,
     time: $('#fTime').value,
     outlet: $('#fOutlet') ? $('#fOutlet').value : '',
+    barber: $('#fBarber') ? $('#fBarber').value : '',
     note: $('#fNote').value.trim(),
     items: [...picked]
   };
@@ -346,6 +348,46 @@ menu.addEventListener('click', () => {
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
 /* ---------- Booking time slots ---------- */
+// Barber roster (CFG.barbers): cards in #barGrid and the optional barber choice in the booking form.
+function renderBarbers() {
+  const R = CFG.barbers || {};
+  const list = (R.list || []).filter(x => x && x.name);
+  const sel = $('#fBarber');
+  if (sel) {
+    sel.innerHTML = '<option value="">Any barber</option>' + list.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');
+    if (!list.length) $('#barberWrap').hidden = true;
+  }
+  const grid = $('#barGrid');
+  if (!grid) return;
+  if (!list.length) { $('#barbers').hidden = true; return; }
+  if ($('#barMonth')) $('#barMonth').textContent = R.month ? 'Roster for ' + R.month + '. Pick your barber when you book.' : 'Pick your barber when you book.';
+  grid.innerHTML = list.map(x => `
+    <article class="bar-card">
+      <div class="bar-photo">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy">` : '<span>Photo</span>'}</div>
+      <div class="bar-body">
+        <h3>${esc(x.name)}</h3>
+        ${x.specialty ? `<p>${esc(x.specialty)}</p>` : ''}
+        ${x.days ? `<p class="bar-days">${esc(x.days)}</p>` : ''}
+        <button type="button" class="btn btn-white sm" data-barber="${esc(x.name)}">Book with ${esc(x.name)}</button>
+      </div>
+    </article>`).join('');
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('[data-barber]');
+    if (!btn) return;
+    if (sel) sel.value = btn.dataset.barber;
+    markBarber();
+    $('#book').scrollIntoView({ behavior: 'smooth' });
+  });
+  if (sel) sel.addEventListener('change', markBarber);
+}
+function markBarber() {
+  const v = $('#fBarber') ? $('#fBarber').value : '';
+  document.querySelectorAll('.bar-card').forEach(c => {
+    const on = c.querySelector('[data-barber]').dataset.barber === v;
+    c.classList.toggle('picked', on);
+    c.querySelector('[data-barber]').textContent = on ? 'Selected' : 'Book with ' + c.querySelector('h3').textContent;
+  });
+}
 // Outlets for the booking form: CFG.outlets (list) or the single CFG.outlet.
 function renderOutlets() {
   const sel = $('#fOutlet');
@@ -376,6 +418,7 @@ $('#fDate').addEventListener('change', renderSlots);
 if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" alt="Flax Hair Studio" class="arch-photo">`; }
 $('#fDate').min = todayLocal();
 renderOutlets();
+renderBarbers();
 renderSlots();
 $('#fPhone').value = store.get('flax.lastPhone', '') || '';
 if (user) $('#fName').value = user.name;
