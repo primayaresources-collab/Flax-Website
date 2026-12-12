@@ -16,6 +16,16 @@ window.FLAX_CONFIG = {
   // Leave empty to show the Flax emblem. e.g. "assets/gallery/hero.jpg"
   heroImage: "",
 
+  // Design C: full-width hero video (MP4, muted loop) or photo. Video wins if both are set.
+  heroVideo: "",   // e.g. "assets/gallery/hero.mp4"
+
+  // Design C: one photo for each feature row (landscape photos work best).
+  features: {
+    cut: "",       // e.g. "assets/gallery/cut.jpg"
+    beard: "",
+    treat: ""
+  },
+
   // Gallery: put files in assets/gallery/ and write their paths here.
   // Photos: JPG or WebP, about 1200px wide. Leave src empty to show a placeholder.
   gallery: {

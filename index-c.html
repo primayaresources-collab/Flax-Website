@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flax Hair Studio</title>
+<meta name="claude:search" content="Website for Flax Hair Studio, a men's barbershop and grooming studio. Visitors browse haircut, beard and treatment prices in RM, pick services and combo packages, and send a booking request through WhatsApp, with optional Google sign-up. Deep green and white, modern gentleman's barbershop look.">
+<meta name="description" content="Flax Hair Studio — men's haircuts, beard grooming and hair treatments. See prices and book your slot on WhatsApp.">
+<meta name="theme-color" content="#173d34">
+<link rel="icon" type="image/png" href="assets/mark-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style-c.css">
+</head>
+<body>
+
+<div class="announce" id="top"><span>Book your next cut on WhatsApp in under a minute.</span> <a href="#book">Book now</a></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Flax Hair Studio home"><img src="assets/logo-green.png" alt="Flax Hair Studio" width="150" height="43"></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Book</a>
+    </nav>
+    <div class="nav-act">
+      <div id="account"></div>
+      <a href="#book" class="btn btn-green sm">Book now</a>
+      <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="c-hero">
+    <div class="c-media" id="heroMedia">
+      <div class="c-ph"><img src="assets/mark-white.png" alt=""></div>
+    </div>
+    <div class="c-hero-copy">
+      <p class="where">Flax Hair Studio, Wangsa Maju</p>
+      <h1>Look sharp.<br>Leave sharper.</h1>
+      <div class="cta">
+        <a href="#book" class="btn btn-white">Book on WhatsApp</a>
+        <a href="#services" class="btn btn-glass">See prices</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker c-ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+  <section class="c-intro" id="about">
+    <div class="wrap">
+      <h2>Grooming made easy, from first cut to full refresh.</h2>
+      <p>Flax is a men's studio in Wangsa Maju built around one idea: a good haircut should make you stand a little taller. Take a seat, say what you want, and let a barber who listens do the rest.</p>
+    </div>
+  </section>
+
+  <section class="c-features">
+    <div class="wrap" id="feat"></div>
+  </section>
+
+  <section class="band mint" id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>Price list</h2>
+        <p>Tap any service to add it to your booking. Prices in RM.</p>
+      </div>
+      <div class="menu-board" id="svc"></div>
+    </div>
+  </section>
+
+  <section class="band light" id="combos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Combo packages</h2>
+        <p>Your haircut plus a treatment, for RM10 less than booking them one by one.</p>
+      </div>
+      <div class="combos" id="combo"></div>
+    </div>
+  </section>
+
+  <section class="band mint" id="gallery">
+    <div class="wrap">
+      <div class="head">
+        <h2>Gallery</h2>
+        <p>Fresh cuts, clean fades and a look inside the studio.</p>
+      </div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
+  <section class="band light" id="reviews">
+    <div class="wrap">
+      <div class="head">
+        <h2>Real stories from the chair</h2>
+      </div>
+      <div id="rev"></div>
+    </div>
+  </section>
+
+  <section class="band mint" id="book">
+    <div class="wrap book">
+      <div class="book-copy">
+        <h2>Book your slot</h2>
+        <p>Pick your services and a time. We'll open WhatsApp with your booking ready to send, and the studio confirms the slot with you there.</p>
+        <ol class="steps">
+          <li><span><b>Choose</b> single services or one combo package</span></li>
+          <li><span><b>Pick</b> a date and time</span></li>
+          <li><span><b>Send</b> on WhatsApp and get your confirmation</span></li>
+        </ol>
+        <div class="signin-hint" id="bookHint"></div>
+      </div>
+      <form class="card form" id="form" novalidate>
+        <div class="fsec">
+          <h3><i>1</i>Your details</h3>
+          <div class="row2">
+            <label>Name<input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
+            <label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="012-345 6789"></label>
+          </div>
+        </div>
+        <div class="fsec">
+          <h3><i>2</i>Choose what you need</h3>
+          <div class="seg" role="tablist" aria-label="Booking type" id="seg"></div>
+          <div id="picker"></div>
+        </div>
+        <div class="fsec">
+          <h3><i>3</i>Date and time</h3>
+          <div class="row2">
+            <label>Date<input id="fDate" name="date" type="date" required></label>
+            <label>Preferred time<input id="fTime" name="time" type="time" required></label>
+          </div>
+          <label>Notes (optional)<textarea id="fNote" name="note" rows="2" placeholder="Style reference, barber preference…"></textarea></label>
+        </div>
+        <div class="summary">
+          <ul id="sumList"></ul>
+          <div class="total"><span>Estimated total</span><strong id="total">RM0</strong></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-green wide" type="submit">Continue to WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="band light" id="member">
+    <div class="wrap member">
+      <div>
+        <h2>Sign up in one tap</h2>
+        <p>Use your Google account to save your name and email, so your next booking fills itself in. Your recent bookings stay on this device for quick re-booking.</p>
+      </div>
+      <div class="member-act" id="memberBox"></div>
+    </div>
+  </section>
+  <section class="band light c-faq" id="faq">
+    <div class="wrap faq-grid">
+      <h2>Questions, answered</h2>
+      <div class="faq"><details><summary>How do I book?</summary><p>Pick your services and a time in the booking form, then tap Continue to WhatsApp. Your booking message is written for you. Send it, and the studio confirms your slot on WhatsApp.</p></details><details><summary>Do I need an account to book?</summary><p>No. Anyone can book on WhatsApp. Signing up with Google only saves your name so your next booking fills itself in.</p></details><details><summary>What is in a combo package?</summary><p>Every combo is a haircut plus one or two treatments, priced RM10 less than booking the same services one by one.</p></details><details><summary>Is the cold towel extra?</summary><p>No. A cold towel comes free with every beard shave (RM25).</p></details><details><summary>Can I add a beard trim to a combo?</summary><p>Yes. Choose your combo, then add any single service, like a beard trim or eyebrow trim, in the same booking.</p></details><details><summary>Where is the studio?</summary><p>Flax Hair Studio is in Wangsa Maju, Kuala Lumpur. Message us on WhatsApp for directions.</p></details></div>
+    </div>
+  </section>
+
+  <section class="closer">
+    <img src="assets/mark-white.png" alt="" class="closer-mark">
+    <div class="wrap closer-in">
+      <p class="from">Haircut from RM35</p>
+      <h2>Your chair is ready.</h2>
+      <p>Choose your service and send your booking on WhatsApp in under a minute.</p>
+      <a href="#book" class="btn btn-white">Book your slot</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/logo-white.png" alt="" class="foot-giant" aria-hidden="true">
+    <img src="assets/logo-white.png" alt="Flax Hair Studio" width="160" height="46">
+    <div class="foot-links">
+      <a href="#services">Services</a><a href="#combos">Combos</a><a href="#book">Book</a>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="small">Flax Hair Studio, Wangsa Maju, Kuala Lumpur. © <span id="yr"></span></p>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<dialog class="modal" id="waModal" aria-labelledby="waTitle">
+  <div class="modal-in">
+    <h3 id="waTitle">Your booking is ready</h3>
+    <p>Check the message below, then send it to the studio on WhatsApp.</p>
+    <pre class="msg" id="waMsg"></pre>
+    <div class="modal-act">
+      <a class="btn btn-green" id="waGo" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn btn-ghost" id="waCopy" type="button">Copy message</button>
+      <button class="btn btn-ghost" id="waClose" type="button">Edit booking</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lb" aria-label="Photo">
+  <button class="lb-x" type="button" data-close aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<dialog class="modal" id="gModal" aria-labelledby="gTitle">
+  <div class="modal-in">
+    <h3 id="gTitle">Sign up with Google</h3>
+    <div id="gBody"></div>
+    <div class="modal-act" id="gAct"></div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/page-c.js"></script>
+</body>
+</html>
