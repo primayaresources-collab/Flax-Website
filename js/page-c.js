@@ -22,6 +22,25 @@
       </div>
     </article>`).join('');
 
+  const O = CFG.outlet || {};
+  const out = document.getElementById('outletBox');
+  if (out) {
+    const wa = 'https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi Flax Hair Studio, can I have the directions to the studio?');
+    out.innerHTML = `
+      <div class="out-card">
+        <p class="out-label">Our outlet</p>
+        <h3>${esc(O.name || 'Flax Hair Studio')}</h3>
+        <p class="out-addr">${O.address ? esc(O.address) : 'Wangsa Maju, Kuala Lumpur'}</p>
+        ${(O.hours || []).length ? `<ul class="out-hours">${O.hours.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+        <div class="out-btns">
+          <a class="btn btn-waze" href="${esc(O.wazeUrl || '#')}" target="_blank" rel="noopener">Open in Waze</a>
+          <a class="btn btn-ghost" href="${esc(O.mapsUrl || '#')}" target="_blank" rel="noopener">Google Maps</a>
+          <a class="btn btn-ghost" href="${esc(wa)}" target="_blank" rel="noopener">Ask for directions</a>
+        </div>
+      </div>
+      <div class="out-map">${O.mapEmbed ? `<iframe src="${esc(O.mapEmbed)}" title="Map to Flax Hair Studio" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>` : `<div class="out-pin"><span></span><b>Flax Hair Studio</b><small>Wangsa Maju</small></div>`}</div>`;
+  }
+
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
   document.querySelectorAll('.feat').forEach(el => io.observe(el));
 }

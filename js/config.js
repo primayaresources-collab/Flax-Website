@@ -9,6 +9,17 @@ window.FLAX_CONFIG = {
   // Leave empty and the site runs Google sign-in in preview mode.
   googleClientId: "",
 
+  // Outlet details. Fill these in from the Google page; empty lines are hidden.
+  outlet: {
+    name: "Flax Hair Studio Wangsa Maju",
+    address: "",          // full street address
+    hours: [],            // e.g. ["Mon to Fri: 10am - 10pm", "Sat & Sun: 9am - 10pm"]
+    wazeUrl: "https://waze.com/ul?q=Flax%20Hair%20Studio%20Wangsa%20Maju&navigate=yes",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
+    // Google Maps embed: in Google Maps click Share > Embed a map, copy only the src="..." link here.
+    mapEmbed: ""
+  },
+
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
   googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
 
