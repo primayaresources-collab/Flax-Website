@@ -10,7 +10,11 @@ window.FLAX_CONFIG = {
   googleClientId: "",
 
   // Booking time slots (24-hour clock): first slot, last slot, minutes between slots.
-  booking: { first: "12:00", last: "21:00", step: 30 },
+  booking: { first: "12:00", last: "21:00", step: 30, perHour: 3 },
+
+  // Booking sheet (Google Apps Script web app URL, see apps-script/README.md).
+  // It limits bookings to `perHour` per hour for everyone. Leave empty and every slot shows as open.
+  bookingApi: "",
 
   // Outlet details. Fill these in from the Google page; empty lines are hidden.
   outlet: {

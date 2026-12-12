@@ -177,7 +177,7 @@ function buildMessage(b) {
   return lines.join('\n');
 }
 let pending = null;
-function submit(e) {
+async function submit(e) {
   e.preventDefault();
   const b = {
     name: $('#fName').value.trim(),
@@ -206,6 +206,25 @@ function submit(e) {
     return;
   }
   b.total = b.items.reduce((t, id) => t + item(id).price, 0);
+  if (CFG.bookingApi) {
+    const btn = $('#form button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Checking slot…';
+    try {
+      const r = await fetch(CFG.bookingApi, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ name: b.name, phone: b.phone, date: b.date, time: b.time, items: b.items.map(id => item(id).name).join(', '), total: b.total, note: b.note }) });
+      const res = await r.json();
+      if (!res.ok) {
+        $('#err').textContent = res.full ? 'Sorry, that hour is fully booked. Please choose another time.' : 'Booking could not be saved. Please try again.';
+        await loadSlotCounts();
+        return;
+      }
+    } catch (x) {
+      $('#err').textContent = 'Could not check the slot. Please check your internet and try again.';
+      return;
+    } finally { btn.disabled = false; btn.textContent = 'Continue to WhatsApp'; }
+    await loadSlotCounts();
+  }
+  $('#err').textContent = '';
   const msg = buildMessage(b);
   pending = b;
   $('#waMsg').textContent = msg;
@@ -342,6 +361,22 @@ menu.addEventListener('click', () => {
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
 /* ---------- Booking time slots ---------- */
+// Bookings per hour come from the booking sheet (CFG.bookingApi). Without it, every slot shows as open.
+let slotCounts = {};
+let slotCap = (CFG.booking && CFG.booking.perHour) || 3;
+async function loadSlotCounts() {
+  slotCounts = {};
+  const d = $('#fDate').value;
+  if (CFG.bookingApi && d) {
+    try {
+      const r = await fetch(CFG.bookingApi + '?date=' + encodeURIComponent(d));
+      const res = await r.json();
+      slotCounts = res.counts || {};
+      if (res.cap) slotCap = res.cap;
+    } catch (x) { console.warn('Slot check failed', x); }
+  }
+  renderSlots();
+}
 function renderSlots() {
   const bk = CFG.booking || { first: '12:00', last: '21:00', step: 30 };
   const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
@@ -353,11 +388,13 @@ function renderSlots() {
   for (let t = toMin(bk.first); t <= toMin(bk.last); t += bk.step) {
     const v = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
     const past = isToday && t <= nowMin;
-    html += `<option value="${v}"${past ? ' disabled' : ''}${v === cur && !past ? ' selected' : ''}>${prettyTime(v)}${past ? ' (passed)' : ''}</option>`;
+    const full = (slotCounts[v.slice(0, 2)] || 0) >= slotCap;
+    const off = past || full;
+    html += `<option value="${v}"${off ? ' disabled' : ''}${v === cur && !off ? ' selected' : ''}>${prettyTime(v)}${past ? ' (passed)' : full ? ' (fully booked)' : ''}</option>`;
   }
   $('#fTime').innerHTML = html;
 }
-$('#fDate').addEventListener('change', renderSlots);
+$('#fDate').addEventListener('change', loadSlotCounts);
 
 /* ---------- Init ---------- */
 if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" alt="Flax Hair Studio" class="arch-photo">`; }
