@@ -83,14 +83,25 @@ function renderCombos() {
       <button class="add" data-add="${c.id}" aria-pressed="${picked.has(c.id)}">${picked.has(c.id) ? 'Added ✓' : 'Choose combo'}</button>
     </article>`).join('');
 }
-function renderChips() {
-  const all = [...SERVICES, ...COMBOS];
-  $('#chips').innerHTML = all.map(s => `
-    <button type="button" class="chip${s.items ? ' combo-chip' : ''}" data-add="${s.id}" aria-pressed="${picked.has(s.id)}">${s.name}<b>RM${s.price}</b></button>`).join('');
-  const total = [...picked].reduce((t, id) => t + item(id).price, 0);
-  $('#total').textContent = 'RM' + total;
+let mode = 'single';
+function renderPicker() {
+  const nS = [...picked].filter(id => byId[id]).length;
+  const nC = [...picked].filter(id => comboById[id]).length;
+  $('#seg').innerHTML = [['single', 'Services', nS], ['combo', 'Combos', nC]].map(([m, l, n]) =>
+    `<button type="button" role="tab" data-mode="${m}" aria-selected="${mode === m}">${l}${n ? `<span class="n">${n}</span>` : ''}</button>`).join('');
+  $('#picker').innerHTML = mode === 'single'
+    ? CATS.filter(c => c.id !== 'all').map(c => `
+      <div class="grp"><h4>${c.name}</h4><div class="opts">${SERVICES.filter(s => s.cat === c.id).map(s =>
+        `<button type="button" class="opt-b" data-add="${s.id}" aria-pressed="${picked.has(s.id)}"><span>${s.name}</span><b>RM${s.price}</b></button>`).join('')}</div></div>`).join('')
+    : `<p class="hint">Pick one combo. You can still add single services like a beard trim.</p><div class="combo-list">${COMBOS.map(c =>
+        `<button type="button" class="opt-b" data-add="${c.id}" aria-pressed="${picked.has(c.id)}"><span>${c.name}<small>Save RM${c.full - c.price}</small></span><b>RM${c.price}</b></button>`).join('')}</div>`;
+  const ids = [...picked];
+  $('#sumList').outerHTML = ids.length
+    ? `<ul id="sumList">${ids.map(id => `<li><span>${item(id).name} · RM${item(id).price}</span><button type="button" data-add="${id}" aria-label="Remove ${item(id).name}">×</button></li>`).join('')}</ul>`
+    : `<p class="empty" id="sumList">Nothing selected yet.</p>`;
+  $('#total').textContent = 'RM' + ids.reduce((t, id) => t + item(id).price, 0);
 }
-function renderAll() { renderFilters(); renderServices(); renderCombos(); renderChips(); }
+function renderAll() { renderFilters(); renderServices(); renderCombos(); renderPicker(); }
 
 function toggle(id) {
   if (picked.has(id)) picked.delete(id);
@@ -106,7 +117,7 @@ function toggle(id) {
     }
   }
   $('#err').textContent = '';
-  renderServices(); renderCombos(); renderChips();
+  renderServices(); renderCombos(); renderPicker();
 }
 
 /* ---------- Booking ---------- */
@@ -258,9 +269,10 @@ function renderMember() {
 
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-add],[data-f],[data-signin],[data-close],[data-rebook]');
+  const t = e.target.closest('[data-add],[data-f],[data-mode],[data-signin],[data-close],[data-rebook]');
   if (!t) return;
-  if (t.dataset.add) toggle(t.dataset.add);
+  if (t.dataset.mode) { mode = t.dataset.mode; renderPicker(); }
+  else if (t.dataset.add) { if (comboById[t.dataset.add] && !t.closest('#form')) mode = 'combo'; toggle(t.dataset.add); }
   else if (t.dataset.f) { filter = t.dataset.f; renderFilters(); renderServices(); }
   else if (t.hasAttribute('data-signin')) signIn();
   else if (t.hasAttribute('data-close')) close('#' + t.closest('dialog').id);
@@ -268,7 +280,7 @@ document.addEventListener('click', e => {
     const b = store.get('flax.history', [])[+t.dataset.rebook];
     if (!b) return;
     picked = new Set(b.items.filter(item));
-    renderServices(); renderCombos(); renderChips();
+    renderServices(); renderCombos(); renderPicker();
     $('#book').scrollIntoView();
   }
 });

@@ -95,33 +95,43 @@
     </div>
   </section>
 
-  <section class="band light" id="book">
+  <section class="band mint" id="book">
     <div class="wrap book">
       <div class="book-copy">
         <h2>Book your slot</h2>
         <p>Pick your services and a time. We'll open WhatsApp with your booking ready to send, and the studio confirms the slot with you there.</p>
         <ol class="steps">
-          <li><span><b>Choose</b> services or a combo</span></li>
+          <li><span><b>Choose</b> single services or one combo package</span></li>
           <li><span><b>Pick</b> a date and time</span></li>
           <li><span><b>Send</b> on WhatsApp and get your confirmation</span></li>
         </ol>
         <div class="signin-hint" id="bookHint"></div>
       </div>
       <form class="card form" id="form" novalidate>
-        <div class="row2">
-          <label>Name<input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
-          <label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="012-345 6789"></label>
+        <div class="fsec">
+          <h3><i>1</i>Your details</h3>
+          <div class="row2">
+            <label>Name<input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
+            <label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="012-345 6789"></label>
+          </div>
         </div>
-        <fieldset>
-          <legend>Services</legend>
-          <div class="chips" id="chips"></div>
-        </fieldset>
-        <div class="row2">
-          <label>Date<input id="fDate" name="date" type="date" required></label>
-          <label>Preferred time<input id="fTime" name="time" type="time" required></label>
+        <div class="fsec">
+          <h3><i>2</i>Choose what you need</h3>
+          <div class="seg" role="tablist" aria-label="Booking type" id="seg"></div>
+          <div id="picker"></div>
         </div>
-        <label>Notes <span class="opt">(optional)</span><textarea id="fNote" name="note" rows="2" placeholder="Style reference, barber preference…"></textarea></label>
-        <div class="total"><span>Estimated total</span><strong id="total">RM0</strong></div>
+        <div class="fsec">
+          <h3><i>3</i>Date and time</h3>
+          <div class="row2">
+            <label>Date<input id="fDate" name="date" type="date" required></label>
+            <label>Preferred time<input id="fTime" name="time" type="time" required></label>
+          </div>
+          <label>Notes (optional)<textarea id="fNote" name="note" rows="2" placeholder="Style reference, barber preference…"></textarea></label>
+        </div>
+        <div class="summary">
+          <ul id="sumList"></ul>
+          <div class="total"><span>Estimated total</span><strong id="total">RM0</strong></div>
+        </div>
         <p class="err" id="err" role="alert"></p>
         <button class="btn btn-green wide" type="submit">Continue to WhatsApp</button>
       </form>
