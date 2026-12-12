@@ -129,9 +129,9 @@ h2{font-size:clamp(36px,5vw,64px)}
 .c2 .c-ph img{width:38%}
 
 /* ---------- Light brown (luxury) palette: replaces white ---------- */
-:root{--sand:#e8dbc7;--sand-2:#d9c6a8;--sand-3:#f3eadc;--bone:var(--sand);--card:var(--sand-3);--mint:var(--sand-2);--line:#c8b18f}
+:root{--sand:#f7f1e8;--sand-2:#efe6d8;--sand-3:#fcf9f4;--bone:var(--sand);--card:var(--sand-3);--mint:var(--sand-2);--line:#e0d3bf}
 body,.band.light,.c-intro,.c-features,.nav,.links,.c2 .c-hero,.ticker,.foot{background:var(--sand)}
-.nav{background:rgba(232,219,199,.94)}
+.nav{background:rgba(247,241,232,.94)}
 .band.mint{background:var(--sand-2)}
 .card,.modal,.board-col,.c2 #combos .combo,.review,.profile,.history li,.opt-b,.summary li button,.lightbox .lb-x,.chip{background:var(--sand-3)}
 .combo{background:var(--sand-2)}
@@ -147,7 +147,7 @@ input:focus,textarea:focus{background:var(--sand-3)}
 .opt-b[aria-pressed=true],.chip[aria-pressed=true]{background:var(--green)}
 .line:hover .tick{background:transparent}
 .line .tick{border-color:#000}
-.review.ph{border-color:#a8906c}
+.review.ph{border-color:#cdb998}
 .c2 .foot{background:var(--green)}
 
 /* outlet */
