@@ -1,9 +1,9 @@
-// Flax booking store on Firebase Firestore. Active only when FLAX_CONFIG.firebase.projectId is set.
+// Flax booking store on Firebase Firestore. Active only when FLAX_CONFIG.firebase.projectId, apiKey and appId are set.
 // Each hour has a counter document in "slots" (e.g. 2027-01-05_13). A booking and its counter
 // update are written together in one transaction, and the security rules cap each hour at 3.
 const CFG = window.FLAX_CONFIG || {};
 const FB = CFG.firebase || {};
-if (FB.projectId) {
+if (FB.projectId && FB.apiKey && FB.appId) {
   try {
     const V = '13.5.0';
     const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);

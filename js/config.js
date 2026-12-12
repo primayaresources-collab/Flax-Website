@@ -14,7 +14,7 @@ window.FLAX_CONFIG = {
 
   // Firebase project for bookings (see firebase/README.md). Limits each hour to `perHour` bookings
   // for all customers. Leave projectId empty and every slot shows as open.
-  firebase: { apiKey: "", authDomain: "", projectId: "", appId: "" },
+  firebase: { apiKey: "", authDomain: "flax-website-c3a4b.firebaseapp.com", projectId: "flax-website-c3a4b", appId: "" },
 
   // Alternative to Firebase: Google Sheet booking API (see apps-script/README.md).
   // It limits bookings to `perHour` per hour for everyone. Leave empty and every slot shows as open.
