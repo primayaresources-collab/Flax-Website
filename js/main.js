@@ -187,12 +187,24 @@ function submit(e) {
     note: $('#fNote').value.trim(),
     items: [...picked]
   };
-  const err = !b.items.length ? 'Pick at least one service.'
-    : !b.name ? 'Please add your name.'
+  const digits = b.phone.replace(/\D/g, '').replace(/^60/, '0');
+  const phoneOk = /^01\d{8,9}$/.test(digits) || /^0[3-9]\d{7,8}$/.test(digits);
+  const fields = [
+    ['#fName', !b.name, 'Please enter your name.'],
+    ['#fPhone', !b.phone ? true : !phoneOk, !b.phone ? 'Please enter your phone number.' : 'Please enter a valid Malaysian phone number, e.g. 012-345 6789.']
+  ];
+  fields.forEach(([sel, bad]) => { $(sel).setAttribute('aria-invalid', bad ? 'true' : 'false'); });
+  const firstBad = fields.find(f => f[1]);
+  const err = firstBad ? firstBad[2]
+    : !b.items.length ? 'Pick at least one service.'
     : !b.date ? 'Please pick a date.'
     : b.date < todayLocal() ? 'That date has passed. Please pick another.'
     : !b.time ? 'Please pick a time.' : '';
-  if (err) { $('#err').textContent = err; return; }
+  if (err) {
+    $('#err').textContent = err;
+    if (firstBad) { $(firstBad[0]).focus(); $(firstBad[0]).scrollIntoView({ block: 'center' }); }
+    return;
+  }
   b.total = b.items.reduce((t, id) => t + item(id).price, 0);
   const msg = buildMessage(b);
   pending = b;
@@ -334,7 +346,9 @@ if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" 
 $('#fDate').min = todayLocal();
 $('#fPhone').value = store.get('flax.lastPhone', '') || '';
 if (user) $('#fName').value = user.name;
-$('#waFab').href = waLink('Hi Flax Hair Studio, I would like to make a booking.');
+$('#waFab').href = '#book';
+$('#waFab').removeAttribute('target');
+['#fName', '#fPhone'].forEach(sel => $(sel).addEventListener('input', () => { $(sel).removeAttribute('aria-invalid'); $('#err').textContent = ''; }));
 $('#footWa').href = waLink('');
 $('#yr').textContent = new Date().getFullYear();
 renderAll(); renderAccount(); renderMember(); loadGoogle();
