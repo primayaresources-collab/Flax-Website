@@ -29,10 +29,10 @@ const SERVICES = [
   { id: 'keratin', name: 'Keratin treatment', price: 200, cat: 'treat' }
 ];
 const COMBOS = [
-  { id: 'c1', items: ['haircut', 'scalp'], price: 105 },
+  { id: 'c1', items: ['haircut', 'scalp'], price: 105, best: true },
   { id: 'c2', items: ['haircut', 'hairtreat'], price: 125 },
   { id: 'c3', items: ['haircut', 'keratin'], price: 225 },
-  { id: 'c4', items: ['haircut', 'scalp', 'hairtreat'], price: 205, best: true },
+  { id: 'c4', items: ['haircut', 'scalp', 'hairtreat'], price: 205 },
   { id: 'c5', items: ['haircut', 'scalp', 'keratin'], price: 305 }
 ];
 const byId = Object.fromEntries(SERVICES.map(s => [s.id, s]));
@@ -68,7 +68,7 @@ function renderServices() {
 function renderCombos() {
   $('#combo').innerHTML = COMBOS.map(c => `
     <article class="combo${c.best ? ' best' : ''}">
-      ${c.best ? '<span class="tag">Full refresh</span>' : ''}
+      ${c.best ? '<span class="tag">Best seller</span>' : ''}
       <ul>${c.items.map(i => `<li>${byId[i].name}</li>`).join('')}</ul>
       <div class="cprice">RM${c.price}</div>
       <div class="was"><s>RM${c.full}</s> You save RM${c.full - c.price}</div>
@@ -76,6 +76,7 @@ function renderCombos() {
     </article>`).join('');
 }
 function renderTicker() {
+  if (!$('#ticker')) return;
   const row = SERVICES.map(s => `<span>${s.name} <b>RM${s.price}</b></span><img src="assets/mark-green.png" alt="">`).join('');
   $('#ticker').innerHTML = row + row;
 }
