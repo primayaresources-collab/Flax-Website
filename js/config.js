@@ -21,7 +21,7 @@ window.FLAX_CONFIG = {
   },
 
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
-  googleReviewsUrl: "https://share.google/ROsFasNuEGQ4anIwj",
+  googleReviewsUrl: "https://share.google/yUwx1JSgPk3t5l4MK",
 
   // Hero photo shown inside the arch at the top of the page (portrait photo works best).
   // Leave empty to show the Flax emblem. e.g. "assets/gallery/hero.jpg"
