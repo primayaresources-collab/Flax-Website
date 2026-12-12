@@ -94,6 +94,19 @@ img{max-width:100%;display:block}
 .head p{max-width:26em;margin:0 0 8px;color:var(--muted);font-size:17px}
 .dark .head p{color:#fff}
 
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about-head h2{margin-bottom:20px}
+.about-lead{font:800 clamp(24px,2.6vw,32px)/1.2 var(--ui);max-width:16em;margin-bottom:32px}
+.about-mark{width:clamp(90px,12vw,150px);height:auto}
+.about-story>p{font-size:18px;line-height:1.7;max-width:36em}
+.about-story>p:first-of-type::first-letter{float:left;font:900 84px/.8 var(--display);margin:6px 10px 0 0}
+.values{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.values li{display:grid;align-content:start;gap:8px;padding-top:16px;border-top:3px solid var(--green);font-size:15px}
+.values b{font:900 24px/1 var(--display);text-transform:uppercase}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.about-mark{display:none}}
+@media (max-width:600px){.values{grid-template-columns:minmax(0,1fr)}}
+
 /* price list (menu board) */
 .menu-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;border-top:3px solid var(--green);padding-top:32px}
 .board-col h3{font:900 30px/1 var(--display);text-transform:uppercase;margin:0 0 12px;color:#000}
