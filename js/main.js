@@ -98,6 +98,18 @@ function renderReviews() {
     ${list.length ? `<div class="rev-strip" tabindex="0" aria-label="Customer reviews, scrolls automatically. Hover or focus to pause."><div class="rev-track">${list.map(r => card(r)).join('')}${list.map(r => card(r, true)).join('')}</div></div>` : ''}
     <div class="rev-cta"><a class="btn btn-green" href="${url}" target="_blank" rel="noopener">See all reviews on Google</a></div>`;
 }
+function renderGallery() {
+  const g = CFG.gallery || {};
+  const v = g.video || {};
+  const photos = (g.photos || []).slice(0, 6);
+  const mk = '<img src="assets/mark-white.png" alt="" class="ph-mark">';
+  const video = v.src
+    ? `<figure class="g-tile g-video"><video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ''} controls playsinline preload="metadata"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`
+    : `<figure class="g-tile g-video g-ph">${mk}<span class="play" aria-hidden="true"></span><figcaption>Video goes here</figcaption></figure>`;
+  $('#gal').innerHTML = video + photos.map((p, i) => p.src
+    ? `<button type="button" class="g-tile" data-photo="${i}" aria-label="View photo: ${esc(p.alt || '')}"><img src="${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy"></button>`
+    : `<div class="g-tile g-ph">${mk}<span>Photo ${i + 1}</span></div>`).join('');
+}
 let mode = 'single';
 function renderPicker() {
   const nS = [...picked].filter(id => byId[id]).length;
@@ -116,7 +128,7 @@ function renderPicker() {
     : `<p class="empty" id="sumList">Nothing selected yet.</p>`;
   $('#total').textContent = 'RM' + ids.reduce((t, id) => t + item(id).price, 0);
 }
-function renderAll() { renderTicker(); renderServices(); renderCombos(); renderPicker(); renderReviews(); }
+function renderAll() { renderTicker(); renderServices(); renderCombos(); renderPicker(); renderGallery(); renderReviews(); }
 
 function toggle(id) {
   if (picked.has(id)) picked.delete(id);
@@ -284,9 +296,10 @@ function renderMember() {
 
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-add],[data-f],[data-mode],[data-signin],[data-close],[data-rebook]');
+  const t = e.target.closest('[data-photo],[data-add],[data-f],[data-mode],[data-signin],[data-close],[data-rebook]');
   if (!t) return;
-  if (t.dataset.mode) { mode = t.dataset.mode; renderPicker(); }
+  if (t.dataset.photo) { const ph = CFG.gallery.photos[+t.dataset.photo]; $('#lbImg').src = ph.src; $('#lbImg').alt = ph.alt || ''; open('#lb'); }
+  else if (t.dataset.mode) { mode = t.dataset.mode; renderPicker(); }
   else if (t.dataset.add) { if (comboById[t.dataset.add] && !t.closest('#form')) mode = 'combo'; toggle(t.dataset.add); }
     else if (t.hasAttribute('data-signin')) signIn();
   else if (t.hasAttribute('data-close')) close('#' + t.closest('dialog').id);

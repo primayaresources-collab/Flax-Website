@@ -12,6 +12,20 @@ window.FLAX_CONFIG = {
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
   googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
 
+  // Gallery: put files in assets/gallery/ and write their paths here.
+  // Photos: JPG or WebP, about 1200px wide. Leave src empty to show a placeholder.
+  gallery: {
+    video: { src: "", poster: "", caption: "Inside Flax Hair Studio" },   // e.g. src: "assets/gallery/studio.mp4"
+    photos: [
+      { src: "", alt: "Haircut result" },   // e.g. src: "assets/gallery/cut-1.jpg"
+      { src: "", alt: "Fade and beard trim" },
+      { src: "", alt: "The studio" },
+      { src: "", alt: "Hair tattoo" },
+      { src: "", alt: "Beard shave with cold towel" },
+      { src: "", alt: "Scalp treatment" }
+    ]
+  },
+
   // Google reviews shown in the moving reviews strip (at least 5).
   // Replace each entry with a REAL 5-star review copied exactly from Google (name + text),
   // then delete the `placeholder: true` line. Placeholders are shown with a dashed outline.

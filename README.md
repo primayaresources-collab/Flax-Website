@@ -6,6 +6,7 @@ Static site (HTML, CSS, JavaScript). No build step: open `index.html` or host th
 Edit `js/config.js`:
 - `whatsapp`: the studio's WhatsApp number, digits only, with country code (e.g. `60123456789`).
 - `reviews`: paste real 5-star Google reviews (name and text exactly as on Google). Empty shows a button to the Google page.
+- `gallery`: put 1 video (MP4) and 6 photos (JPG/WebP) in `assets/gallery/` and write their paths in `js/config.js`. Empty slots show a placeholder.
 - `googleClientId`: a Google OAuth Web client ID. Add the site's domain under "Authorised JavaScript origins" in Google Cloud Console. While empty, Google sign-up runs in preview mode.
 
 ## Files
