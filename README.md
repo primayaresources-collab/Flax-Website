@@ -1,0 +1,18 @@
+# Flax Hair Studio website
+
+Static site (HTML, CSS, JavaScript). No build step: open `index.html` or host the folder on any static host (GitHub Pages, Netlify, Vercel).
+
+## Before going live
+Edit `js/config.js`:
+- `whatsapp`: the studio's WhatsApp number, digits only, with country code (e.g. `60123456789`).
+- `googleClientId`: a Google OAuth Web client ID. Add the site's domain under "Authorised JavaScript origins" in Google Cloud Console. While empty, Google sign-up runs in preview mode.
+
+## Files
+- `index.html` – page structure
+- `css/style.css` – styles (brand green `#173d34`)
+- `js/main.js` – services and prices, WhatsApp booking, Google sign-up
+- `assets/` – logo and mark (white and green, transparent)
+
+Prices and combos live in the `SERVICES` and `COMBOS` arrays at the top of `js/main.js`.
+
+Google sign-up is client-side: it saves the customer's name and email in their browser and pre-fills bookings. Bookings and accounts are not stored on a server.

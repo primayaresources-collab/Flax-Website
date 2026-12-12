@@ -1,0 +1,307 @@
+{
+const CFG = window.FLAX_CONFIG || {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ---------- Data (from the Flax price list) ---------- */
+const CATS = [
+  { id: 'all', name: 'All' },
+  { id: 'cut', name: 'Cut & style' },
+  { id: 'beard', name: 'Beard & face' },
+  { id: 'treat', name: 'Treatments' }
+];
+const SERVICES = [
+  { id: 'haircut', name: 'Haircut', price: 35, cat: 'cut' },
+  { id: 'hairwash', name: 'Hairwash', price: 20, cat: 'cut' },
+  { id: 'longtrim', name: 'Long trim', price: 45, cat: 'cut' },
+  { id: 'scissors', name: 'Scissors work', price: 40, cat: 'cut' },
+  { id: 'tattoo', name: 'Hair tattoo', price: 50, cat: 'cut', note: 'One side' },
+  { id: 'shave', name: 'Beard shave', price: 25, cat: 'beard', note: 'Free cold towel' },
+  { id: 'beardtrim', name: 'Beard trim', price: 10, cat: 'beard' },
+  { id: 'eyebrow', name: 'Eyebrow trim', price: 10, cat: 'beard', note: 'Both sides' },
+  { id: 'scalp', name: 'Scalp treatment', price: 80, cat: 'treat' },
+  { id: 'hairtreat', name: 'Hair treatment', price: 100, cat: 'treat' },
+  { id: 'keratin', name: 'Keratin treatment', price: 200, cat: 'treat' }
+];
+const COMBOS = [
+  { id: 'c1', items: ['haircut', 'scalp'], price: 105 },
+  { id: 'c2', items: ['haircut', 'hairtreat'], price: 125 },
+  { id: 'c3', items: ['haircut', 'keratin'], price: 225 },
+  { id: 'c4', items: ['haircut', 'scalp', 'hairtreat'], price: 205, best: true },
+  { id: 'c5', items: ['haircut', 'scalp', 'keratin'], price: 305 }
+];
+const byId = Object.fromEntries(SERVICES.map(s => [s.id, s]));
+COMBOS.forEach(c => {
+  c.name = c.items.map(i => byId[i].name).join(' + ');
+  c.full = c.items.reduce((t, i) => t + byId[i].price, 0);
+});
+const comboById = Object.fromEntries(COMBOS.map(c => [c.id, c]));
+const item = id => byId[id] || comboById[id];
+
+/* ---------- State ---------- */
+let filter = 'all';
+let picked = new Set();
+let user = store.get('flax.user', null);
+
+const waNumber = String(CFG.whatsapp || '').replace(/\D/g, '');
+const waLink = text => 'https://wa.me/' + waNumber + (text ? '?text=' + encodeURIComponent(text) : '');
+
+/* ---------- Render ---------- */
+function renderFilters() {
+  $('#filters').innerHTML = CATS.map(c =>
+    `<button role="tab" data-f="${c.id}" aria-selected="${c.id === filter}">${c.name}</button>`).join('');
+}
+function renderServices() {
+  const list = SERVICES.filter(s => filter === 'all' || s.cat === filter);
+  $('#svc').innerHTML = list.map(s => `
+    <article class="svc">
+      <div>
+        <span class="cat">${CATS.find(c => c.id === s.cat).name}</span>
+        <h3>${s.name}</h3>
+        ${s.note ? `<p class="note">${s.note}</p>` : ''}
+      </div>
+      <div class="svc-foot">
+        <span class="price"><small>RM</small>${s.price}</span>
+        <button class="add" data-add="${s.id}" aria-pressed="${picked.has(s.id)}">${picked.has(s.id) ? 'Added ✓' : 'Add'}</button>
+      </div>
+    </article>`).join('');
+}
+function renderCombos() {
+  $('#combo').innerHTML = COMBOS.map(c => `
+    <article class="combo${c.best ? ' best' : ''}">
+      ${c.best ? '<span class="tag">Full refresh</span>' : ''}
+      <ul>${c.items.map(i => `<li>${byId[i].name}</li>`).join('')}</ul>
+      <div>
+        <div class="price"><small>RM</small>${c.price}</div>
+        <div class="was"><s>RM${c.full}</s>save RM${c.full - c.price}</div>
+      </div>
+      <button class="add" data-add="${c.id}" aria-pressed="${picked.has(c.id)}">${picked.has(c.id) ? 'Added ✓' : 'Choose combo'}</button>
+    </article>`).join('');
+}
+function renderChips() {
+  const all = [...SERVICES, ...COMBOS];
+  $('#chips').innerHTML = all.map(s => `
+    <button type="button" class="chip${s.items ? ' combo-chip' : ''}" data-add="${s.id}" aria-pressed="${picked.has(s.id)}">${s.name}<b>RM${s.price}</b></button>`).join('');
+  const total = [...picked].reduce((t, id) => t + item(id).price, 0);
+  $('#total').textContent = 'RM' + total;
+}
+function renderAll() { renderFilters(); renderServices(); renderCombos(); renderChips(); }
+
+function toggle(id) {
+  if (picked.has(id)) picked.delete(id);
+  else {
+    picked.add(id);
+    // a combo replaces the single services it already contains, and vice versa
+    const c = comboById[id];
+    if (c) {
+      c.items.forEach(i => picked.delete(i));
+      COMBOS.forEach(o => { if (o.id !== id) picked.delete(o.id); });
+    } else {
+      COMBOS.forEach(o => { if (o.items.includes(id) && picked.has(o.id)) picked.delete(o.id); });
+    }
+  }
+  $('#err').textContent = '';
+  renderServices(); renderCombos(); renderChips();
+}
+
+/* ---------- Booking ---------- */
+function todayLocal() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function prettyDate(v) {
+  const [y, m, d] = v.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+function prettyTime(v) {
+  const [h, m] = v.split(':').map(Number);
+  return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM');
+}
+function buildMessage(b) {
+  const lines = [
+    'Hi Flax Hair Studio, I would like to book:',
+    '',
+    ...b.items.map(id => '• ' + item(id).name + ' (RM' + item(id).price + ')'),
+    '',
+    'Date: ' + prettyDate(b.date),
+    'Time: ' + prettyTime(b.time),
+    'Name: ' + b.name
+  ];
+  if (b.phone) lines.push('Phone: ' + b.phone);
+  if (b.note) lines.push('Notes: ' + b.note);
+  lines.push('', 'Estimated total: RM' + b.total);
+  return lines.join('\n');
+}
+let pending = null;
+function submit(e) {
+  e.preventDefault();
+  const b = {
+    name: $('#fName').value.trim(),
+    phone: $('#fPhone').value.trim(),
+    date: $('#fDate').value,
+    time: $('#fTime').value,
+    note: $('#fNote').value.trim(),
+    items: [...picked]
+  };
+  const err = !b.items.length ? 'Pick at least one service.'
+    : !b.name ? 'Please add your name.'
+    : !b.date ? 'Please pick a date.'
+    : b.date < todayLocal() ? 'That date has passed. Please pick another.'
+    : !b.time ? 'Please pick a time.' : '';
+  if (err) { $('#err').textContent = err; return; }
+  b.total = b.items.reduce((t, id) => t + item(id).price, 0);
+  const msg = buildMessage(b);
+  pending = b;
+  $('#waMsg').textContent = msg;
+  $('#waGo').href = waLink(msg);
+  open('#waModal');
+}
+function saveHistory() {
+  if (!pending) return;
+  const h = store.get('flax.history', []);
+  h.unshift({ items: pending.items, date: pending.date, time: pending.time, total: pending.total, at: Date.now() });
+  store.set('flax.history', h.slice(0, 5));
+  store.set('flax.lastPhone', pending.phone);
+  renderMember();
+}
+
+/* ---------- Dialog helpers ---------- */
+function open(sel) { const d = $(sel); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+function close(sel) { const d = $(sel); if (d.close) d.close(); else d.removeAttribute('open'); }
+
+/* ---------- Google sign-up ---------- */
+const G_ICON = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36a12 12 0 1 1 7.9-21l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 31.9 15l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44a20 20 0 0 0 13.5-5.2l-6.2-5.3A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.5l6.2 5.3C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>';
+let gReady = false;
+
+function decodeJwt(t) {
+  const p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const json = decodeURIComponent(atob(p).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+  return JSON.parse(json);
+}
+function onGoogle(resp) {
+  try {
+    const p = decodeJwt(resp.credential);
+    setUser({ name: p.name || p.given_name || 'Member', email: p.email || '', picture: p.picture || '' });
+    close('#gModal');
+  } catch (e) { console.warn('Google sign-in failed', e); }
+}
+function loadGoogle() {
+  if (!CFG.googleClientId) return;
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client';
+  s.async = true;
+  s.onload = () => {
+    try {
+      google.accounts.id.initialize({ client_id: CFG.googleClientId, callback: onGoogle, auto_select: false });
+      gReady = true;
+    } catch (e) { console.warn(e); }
+  };
+  document.head.appendChild(s);
+}
+function signIn() {
+  const body = $('#gBody'), act = $('#gAct');
+  if (gReady) {
+    body.innerHTML = '<p>Continue with your Google account. We only use your name and email to fill in your bookings.</p><div id="gBtn"></div>';
+    act.innerHTML = '<button class="btn btn-ghost" type="button" data-close>Cancel</button>';
+    open('#gModal');
+    google.accounts.id.renderButton($('#gBtn'), { theme: 'outline', size: 'large', shape: 'pill', text: 'signup_with', width: 280 });
+    return;
+  }
+  body.innerHTML = `<div class="note-box"><b>Preview mode.</b> Google sign-up switches on once the studio adds its Google Client ID in <code>js/config.js</code>. You can try the signed-in experience below with a sample profile.</div>`;
+  act.innerHTML = `<button class="btn btn-google" type="button" id="gDemo">${G_ICON}Preview signed in</button><button class="btn btn-ghost" type="button" data-close>Cancel</button>`;
+  open('#gModal');
+  $('#gDemo').onclick = () => { setUser({ name: 'Sample Customer', email: 'sample@gmail.com', picture: '', demo: true }); close('#gModal'); };
+}
+function setUser(u) {
+  user = u;
+  store.set('flax.user', u);
+  if (!$('#fName').value) $('#fName').value = u.name;
+  renderAccount(); renderMember();
+}
+function signOut() {
+  user = null;
+  store.del('flax.user');
+  try { if (window.google && google.accounts) google.accounts.id.disableAutoSelect(); } catch (e) {}
+  renderAccount(); renderMember();
+}
+function avatar(u, cls) {
+  return u.picture
+    ? `<img src="${esc(u.picture)}" alt="" class="${cls || ''}" referrerpolicy="no-referrer">`
+    : `<span class="avatar ${cls || ''}">${esc((u.name || '?').trim().charAt(0).toUpperCase())}</span>`;
+}
+function renderAccount() {
+  $('#account').innerHTML = user
+    ? `<a class="acct" href="#member">${avatar(user)}<span>${esc(user.name.split(' ')[0])}</span></a>`
+    : `<button class="acct-link" type="button" data-signin>Sign up</button>`;
+  $('#bookHint').innerHTML = user
+    ? `Booking as <b>${esc(user.name)}</b>.`
+    : `<button type="button" data-signin>Sign up with Google</button> to fill this in faster next time.`;
+}
+function renderMember() {
+  const box = $('#memberBox');
+  if (!user) {
+    box.innerHTML = `<button class="btn btn-google" type="button" data-signin>${G_ICON}Sign up with Google</button><span class="small">Free. No password to remember.</span>`;
+    return;
+  }
+  const h = store.get('flax.history', []);
+  box.innerHTML = `
+    <div class="profile">${avatar(user)}<div><b>${esc(user.name)}</b><small>${esc(user.email)}</small></div></div>
+    ${h.length ? `<ul class="history">${h.map((b, i) => `<li><span>${esc(b.items.map(id => item(id) ? item(id).name : id).join(', '))}<br><small>${esc(prettyDate(b.date))} · RM${Number(b.total)}</small></span><button type="button" data-rebook="${i}">Book again</button></li>`).join('')}</ul>` : '<span class="small">Your bookings will show here for quick re-booking.</span>'}
+    <button class="btn btn-line sm" type="button" id="signOut">Sign out</button>`;
+  $('#signOut').onclick = signOut;
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-f],[data-signin],[data-close],[data-rebook]');
+  if (!t) return;
+  if (t.dataset.add) toggle(t.dataset.add);
+  else if (t.dataset.f) { filter = t.dataset.f; renderFilters(); renderServices(); }
+  else if (t.hasAttribute('data-signin')) signIn();
+  else if (t.hasAttribute('data-close')) close('#' + t.closest('dialog').id);
+  else if (t.dataset.rebook) {
+    const b = store.get('flax.history', [])[+t.dataset.rebook];
+    if (!b) return;
+    picked = new Set(b.items.filter(item));
+    renderServices(); renderCombos(); renderChips();
+    $('#book').scrollIntoView();
+  }
+});
+$('#filters').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = CATS.findIndex(c => c.id === filter);
+  filter = CATS[(i + (e.key === 'ArrowRight' ? 1 : CATS.length - 1)) % CATS.length].id;
+  renderFilters(); renderServices();
+  $(`[data-f="${filter}"]`).focus();
+});
+$('#form').addEventListener('submit', submit);
+$('#waGo').addEventListener('click', () => { saveHistory(); setTimeout(() => close('#waModal'), 300); });
+$('#waClose').addEventListener('click', () => close('#waModal'));
+$('#waCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#waMsg').textContent); $('#waCopy').textContent = 'Copied'; }
+  catch (e) { $('#waCopy').textContent = 'Select and copy above'; }
+  setTimeout(() => { $('#waCopy').textContent = 'Copy message'; }, 2000);
+});
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) close('#' + d.id); }));
+
+const menu = $('#menu'), links = $('#links');
+menu.addEventListener('click', () => {
+  const o = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', o);
+});
+links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+
+/* ---------- Init ---------- */
+$('#fDate').min = todayLocal();
+$('#fPhone').value = store.get('flax.lastPhone', '') || '';
+if (user) $('#fName').value = user.name;
+$('#waFab').href = waLink('Hi Flax Hair Studio, I would like to make a booking.');
+$('#footWa').href = waLink('');
+$('#yr').textContent = new Date().getFullYear();
+renderAll(); renderAccount(); renderMember(); loadGoogle();
+}
