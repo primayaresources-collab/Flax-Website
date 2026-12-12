@@ -12,7 +12,11 @@ window.FLAX_CONFIG = {
   // Booking time slots (24-hour clock): first slot, last slot, minutes between slots.
   booking: { first: "12:00", last: "21:00", step: 30, perHour: 3 },
 
-  // Booking sheet (Google Apps Script web app URL, see apps-script/README.md).
+  // Firebase project for bookings (see firebase/README.md). Limits each hour to `perHour` bookings
+  // for all customers. Leave projectId empty and every slot shows as open.
+  firebase: { apiKey: "", authDomain: "", projectId: "", appId: "" },
+
+  // Alternative to Firebase: Google Sheet booking API (see apps-script/README.md).
   // It limits bookings to `perHour` per hour for everyone. Leave empty and every slot shows as open.
   bookingApi: "",
 

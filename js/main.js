@@ -206,13 +206,13 @@ async function submit(e) {
     return;
   }
   b.total = b.items.reduce((t, id) => t + item(id).price, 0);
-  if (CFG.bookingApi) {
+  if (window.FLAX_DB || CFG.bookingApi) {
     const btn = $('#form button[type=submit]');
     btn.disabled = true; btn.textContent = 'Checking slot…';
     try {
-      const r = await fetch(CFG.bookingApi, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ name: b.name, phone: b.phone, date: b.date, time: b.time, items: b.items.map(id => item(id).name).join(', '), total: b.total, note: b.note }) });
-      const res = await r.json();
+      const payload = { name: b.name, phone: b.phone, date: b.date, time: b.time, items: b.items.map(id => item(id).name).join(', '), total: b.total, note: b.note };
+      const res = window.FLAX_DB ? await window.FLAX_DB.reserve(payload)
+        : await (await fetch(CFG.bookingApi, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })).json();
       if (!res.ok) {
         $('#err').textContent = res.full ? 'Sorry, that hour is fully booked. Please choose another time.' : 'Booking could not be saved. Please try again.';
         await loadSlotCounts();
@@ -367,12 +367,14 @@ let slotCap = (CFG.booking && CFG.booking.perHour) || 3;
 async function loadSlotCounts() {
   slotCounts = {};
   const d = $('#fDate').value;
-  if (CFG.bookingApi && d) {
+  if (d && (window.FLAX_DB || CFG.bookingApi)) {
     try {
-      const r = await fetch(CFG.bookingApi + '?date=' + encodeURIComponent(d));
-      const res = await r.json();
-      slotCounts = res.counts || {};
-      if (res.cap) slotCap = res.cap;
+      if (window.FLAX_DB) { slotCounts = await window.FLAX_DB.counts(d); slotCap = window.FLAX_DB.cap; }
+      else {
+        const res = await (await fetch(CFG.bookingApi + '?date=' + encodeURIComponent(d))).json();
+        slotCounts = res.counts || {};
+        if (res.cap) slotCap = res.cap;
+      }
     } catch (x) { console.warn('Slot check failed', x); }
   }
   renderSlots();
@@ -395,6 +397,7 @@ function renderSlots() {
   $('#fTime').innerHTML = html;
 }
 $('#fDate').addEventListener('change', loadSlotCounts);
+document.addEventListener('flaxdb-ready', loadSlotCounts);
 
 /* ---------- Init ---------- */
 if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" alt="Flax Hair Studio" class="arch-photo">`; }
