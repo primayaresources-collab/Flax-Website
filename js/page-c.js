@@ -38,7 +38,7 @@
           <a class="btn btn-ghost" href="${esc(wa)}" target="_blank" rel="noopener">Ask for directions</a>
         </div>
       </div>
-      <div class="out-map">${O.mapEmbed ? `<iframe src="${esc(O.mapEmbed)}" title="Map to Flax Hair Studio" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>` : `<div class="out-pin"><span></span><b>Flax Hair Studio</b><small>Wangsa Maju</small></div>`}</div>`;
+      <div class="out-map">${O.mapEmbed && window.self === window.top ? `<iframe src="${esc(O.mapEmbed)}" title="Map to Flax Hair Studio" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>` : `<div class="out-pin"><span></span><b>Flax Hair Studio</b><small>${O.address ? esc(O.address) : 'Wangsa Maju'}</small></div>`}</div>`;
   }
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });

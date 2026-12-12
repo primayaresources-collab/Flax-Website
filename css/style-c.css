@@ -168,3 +168,4 @@ input:focus,textarea:focus{background:var(--sand-3)}
 .out-pin span{width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--green);margin-bottom:12px;box-shadow:0 10px 20px -8px rgba(23,61,52,.6)}
 .out-pin b{font-size:18px}
 @media (max-width:900px){.outlet{grid-template-columns:minmax(0,1fr)}.out-map{min-height:240px}}
+.out-pin small{max-width:22em;padding:0 16px}

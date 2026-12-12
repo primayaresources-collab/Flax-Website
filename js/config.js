@@ -12,12 +12,12 @@ window.FLAX_CONFIG = {
   // Outlet details. Fill these in from the Google page; empty lines are hidden.
   outlet: {
     name: "Flax Hair Studio Wangsa Maju",
-    address: "",          // full street address
+    address: "No 23, Jalan Wangsa Delima 5, Wangsa Maju, 53300, Kuala Lumpur",
     hours: [],            // e.g. ["Mon to Fri: 10am - 10pm", "Sat & Sun: 9am - 10pm"]
-    wazeUrl: "https://waze.com/ul?q=Flax%20Hair%20Studio%20Wangsa%20Maju&navigate=yes",
+    wazeUrl: "https://waze.com/ul?q=No%2023%2C%20Jalan%20Wangsa%20Delima%205%2C%20Wangsa%20Maju%2C%2053300%20Kuala%20Lumpur&navigate=yes",
     mapsUrl: "https://share.google/ROsFasNuEGQ4anIwj",
     // Google Maps embed: in Google Maps click Share > Embed a map, copy only the src="..." link here.
-    mapEmbed: ""
+    mapEmbed: "https://www.google.com/maps?q=No+23,+Jalan+Wangsa+Delima+5,+Wangsa+Maju,+53300+Kuala+Lumpur&output=embed"
   },
 
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
