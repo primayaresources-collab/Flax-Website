@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flax Hair Studio</title>
-<meta name="claude:search" content="Website for Flax Hair Studio, a men's barbershop and grooming studio. Visitors browse haircut, beard and treatment prices in RM, pick services and combo packages, and send a booking request through WhatsApp, with optional Google sign-up. Deep green and brass, modern gentleman's barbershop look.">
+<meta name="claude:search" content="Website for Flax Hair Studio, a men's barbershop and grooming studio. Visitors browse haircut, beard and treatment prices in RM, pick services and combo packages, and send a booking request through WhatsApp, with optional Google sign-up. Deep green and white, modern gentleman's barbershop look.">
 <meta name="description" content="Flax Hair Studio — men's haircuts, beard grooming and hair treatments. See prices and book your slot on WhatsApp.">
 <meta name="theme-color" content="#173d34">
 <link rel="icon" type="image/png" href="assets/mark-green.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,12 +21,12 @@
     <nav class="links" id="links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#combos">Combos</a>
+      <a href="#reviews">Reviews</a>
       <a href="#book">Book</a>
-      <a href="#member">Membership</a>
     </nav>
     <div class="nav-act">
       <div id="account"></div>
-      <a href="#book" class="btn btn-brass sm">Book now</a>
+      <a href="#book" class="btn btn-white sm">Book now</a>
       <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     </div>
   </div>
@@ -34,54 +34,33 @@
 
 <main>
   <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="ring">
+        <defs><path id="circ" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+        <text><textPath href="#circ" textLength="1100">FLAX HAIR STUDIO  ✦  CUT  ✦  SHAVE  ✦  TREAT  ✦  WANGSA MAJU  ✦  </textPath></text>
+      </svg>
+      <img src="assets/mark-white.png" alt="" class="mark">
+    </div>
     <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="kicker">Men's grooming studio</p>
-        <h1>Sharp cuts.<br>Gentleman's standard.</h1>
-        <p class="lead">Haircuts, beard work and scalp treatments for men who like to look sharp. Walk in looking fine, walk out looking right.</p>
-        <div class="cta">
-          <a href="#book" class="btn btn-brass">Book on WhatsApp</a>
-          <a href="#services" class="btn btn-line">See prices</a>
-        </div>
-        <dl class="facts">
-          <div><dt>Haircut</dt><dd>RM35</dd></div>
-          <div><dt>Services</dt><dd>11</dd></div>
-          <div><dt>Combo savings</dt><dd>RM10</dd></div>
-        </dl>
-      </div>
-      <div class="emblem" aria-hidden="true">
-        <svg viewBox="0 0 400 400" class="ring">
-          <defs><path id="circ" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/></defs>
-          <circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
-          <circle cx="200" cy="200" r="142" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
-          <text><textPath href="#circ" textLength="1050">FLAX HAIR STUDIO · CUT · SHAVE · TREAT · GENTLEMEN'S GROOMING · </textPath></text>
-        </svg>
-        <img src="assets/mark-white.png" alt="" class="mark">
-        <svg viewBox="0 0 120 120" class="tool scissors">
-          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-            <circle cx="28" cy="92" r="14"/><circle cx="58" cy="100" r="14"/>
-            <path d="M38 82 L104 14 M50 87 L96 24"/>
-          </g>
-        </svg>
-        <svg viewBox="0 0 120 120" class="tool razor">
-          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 70 L70 70 Q96 70 104 52 L104 44 L22 44 Q14 44 14 52 Z"/>
-            <path d="M70 70 L84 102"/>
-          </g>
-        </svg>
+      <p class="where">Barber and grooming studio in Wangsa Maju</p>
+      <h1><span>Sharp cuts.</span><span>Gentleman's</span><span>standard.</span></h1>
+      <p class="lead">Haircuts, beard work and scalp treatments for men who like to look sharp. Pick your service, send it on WhatsApp, take your seat.</p>
+      <div class="cta">
+        <a href="#book" class="btn btn-white">Book on WhatsApp</a>
+        <a href="#services" class="btn btn-line">See the price list</a>
       </div>
     </div>
-    <div class="pole" aria-hidden="true"></div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
 
   <section class="band light" id="services">
     <div class="wrap">
       <div class="head">
-        <h2>Services &amp; prices</h2>
-        <p>Clear prices, no surprises. Tap a service to add it to your booking.</p>
+        <h2>Price list</h2>
+        <p>Tap any service to add it to your booking. Prices in RM.</p>
       </div>
-      <div class="filters" role="tablist" aria-label="Service type" id="filters"></div>
-      <div class="grid" id="svc"></div>
+      <div class="menu-board" id="svc"></div>
     </div>
   </section>
 
@@ -89,9 +68,19 @@
     <div class="wrap">
       <div class="head">
         <h2>Combo packages</h2>
-        <p>Pair your haircut with a treatment. Every combo costs RM10 less than booking the services one by one.</p>
+        <p>Your haircut plus a treatment, for RM10 less than booking them one by one.</p>
       </div>
       <div class="combos" id="combo"></div>
+    </div>
+  </section>
+
+  <section class="band light" id="reviews">
+    <div class="wrap">
+      <div class="head">
+        <h2>Reviews on Google</h2>
+        <p>What customers say about Flax Hair Studio Wangsa Maju.</p>
+      </div>
+      <div id="rev"></div>
     </div>
   </section>
 
@@ -156,7 +145,7 @@
       <a href="#services">Services</a><a href="#combos">Combos</a><a href="#book">Book</a>
       <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <p class="small">© <span id="yr"></span> Flax Hair Studio. Prices in Malaysian Ringgit.</p>
+    <p class="small">Flax Hair Studio, Wangsa Maju, Kuala Lumpur. © <span id="yr"></span></p>
   </div>
 </footer>
 

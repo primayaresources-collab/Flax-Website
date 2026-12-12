@@ -44,7 +44,6 @@ const comboById = Object.fromEntries(COMBOS.map(c => [c.id, c]));
 const item = id => byId[id] || comboById[id];
 
 /* ---------- State ---------- */
-let filter = 'all';
 let picked = new Set();
 let user = store.get('flax.user', null);
 
@@ -52,36 +51,52 @@ const waNumber = String(CFG.whatsapp || '').replace(/\D/g, '');
 const waLink = text => 'https://wa.me/' + waNumber + (text ? '?text=' + encodeURIComponent(text) : '');
 
 /* ---------- Render ---------- */
-function renderFilters() {
-  $('#filters').innerHTML = CATS.map(c =>
-    `<button role="tab" data-f="${c.id}" aria-selected="${c.id === filter}">${c.name}</button>`).join('');
-}
 function renderServices() {
-  const list = SERVICES.filter(s => filter === 'all' || s.cat === filter);
-  $('#svc').innerHTML = list.map(s => `
-    <article class="svc">
-      <div>
-        <span class="cat">${CATS.find(c => c.id === s.cat).name}</span>
-        <h3>${s.name}</h3>
-        ${s.note ? `<p class="note">${s.note}</p>` : ''}
-      </div>
-      <div class="svc-foot">
-        <span class="price"><small>RM</small>${s.price}</span>
-        <button class="add" data-add="${s.id}" aria-pressed="${picked.has(s.id)}">${picked.has(s.id) ? 'Added ✓' : 'Add'}</button>
-      </div>
-    </article>`).join('');
+  $('#svc').innerHTML = CATS.filter(c => c.id !== 'all').map(c => `
+    <div class="board-col">
+      <h3>${c.name}</h3>
+      ${SERVICES.filter(s => s.cat === c.id).map(s => `
+        <button type="button" class="line" data-add="${s.id}" aria-pressed="${picked.has(s.id)}">
+          <span class="nm">${s.name}${s.note ? `<small>${s.note}</small>` : ''}</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="pr">RM${s.price}</span>
+          <span class="tick" aria-hidden="true"></span>
+          <span class="sr">${picked.has(s.id) ? 'Added to booking' : 'Add to booking'}</span>
+        </button>`).join('')}
+    </div>`).join('');
 }
 function renderCombos() {
   $('#combo').innerHTML = COMBOS.map(c => `
     <article class="combo${c.best ? ' best' : ''}">
       ${c.best ? '<span class="tag">Full refresh</span>' : ''}
       <ul>${c.items.map(i => `<li>${byId[i].name}</li>`).join('')}</ul>
-      <div>
-        <div class="price"><small>RM</small>${c.price}</div>
-        <div class="was"><s>RM${c.full}</s>save RM${c.full - c.price}</div>
-      </div>
-      <button class="add" data-add="${c.id}" aria-pressed="${picked.has(c.id)}">${picked.has(c.id) ? 'Added ✓' : 'Choose combo'}</button>
+      <div class="cprice">RM${c.price}</div>
+      <div class="was"><s>RM${c.full}</s> You save RM${c.full - c.price}</div>
+      <button class="add" data-add="${c.id}" aria-pressed="${picked.has(c.id)}">${picked.has(c.id) ? 'Added to booking' : 'Choose this combo'}</button>
     </article>`).join('');
+}
+function renderTicker() {
+  const row = SERVICES.map(s => `<span>${s.name} <b>RM${s.price}</b></span><img src="assets/mark-green.png" alt="">`).join('');
+  $('#ticker').innerHTML = row + row;
+}
+const STAR = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg>';
+function renderReviews() {
+  const list = (CFG.reviews || []).filter(r => r && r.text);
+  const url = esc(CFG.googleReviewsUrl || '#');
+  const stars = STAR.repeat(5);
+  $('#rev').innerHTML = list.length
+    ? `<div class="reviews">${list.map(r => `
+        <figure class="review">
+          <div class="stars" aria-label="5 out of 5 stars">${stars}</div>
+          <blockquote>${esc(r.text)}</blockquote>
+          <figcaption><span class="avatar">${esc(String(r.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(r.name || 'Google user')}</b>${r.when ? `<small>${esc(r.when)} on Google</small>` : '<small>on Google</small>'}</span></figcaption>
+        </figure>`).join('')}</div>
+       <a class="btn btn-green" href="${url}" target="_blank" rel="noopener">Read all reviews on Google</a>`
+    : `<div class="rev-empty">
+        <div class="stars">${stars}</div>
+        <p>See what our customers say, or leave your own review after your visit.</p>
+        <a class="btn btn-green" href="${url}" target="_blank" rel="noopener">Read our Google reviews</a>
+      </div>`;
 }
 let mode = 'single';
 function renderPicker() {
@@ -101,7 +116,7 @@ function renderPicker() {
     : `<p class="empty" id="sumList">Nothing selected yet.</p>`;
   $('#total').textContent = 'RM' + ids.reduce((t, id) => t + item(id).price, 0);
 }
-function renderAll() { renderFilters(); renderServices(); renderCombos(); renderPicker(); }
+function renderAll() { renderTicker(); renderServices(); renderCombos(); renderPicker(); renderReviews(); }
 
 function toggle(id) {
   if (picked.has(id)) picked.delete(id);
@@ -273,8 +288,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.dataset.mode) { mode = t.dataset.mode; renderPicker(); }
   else if (t.dataset.add) { if (comboById[t.dataset.add] && !t.closest('#form')) mode = 'combo'; toggle(t.dataset.add); }
-  else if (t.dataset.f) { filter = t.dataset.f; renderFilters(); renderServices(); }
-  else if (t.hasAttribute('data-signin')) signIn();
+    else if (t.hasAttribute('data-signin')) signIn();
   else if (t.hasAttribute('data-close')) close('#' + t.closest('dialog').id);
   else if (t.dataset.rebook) {
     const b = store.get('flax.history', [])[+t.dataset.rebook];
@@ -283,13 +297,6 @@ document.addEventListener('click', e => {
     renderServices(); renderCombos(); renderPicker();
     $('#book').scrollIntoView();
   }
-});
-$('#filters').addEventListener('keydown', e => {
-  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const i = CATS.findIndex(c => c.id === filter);
-  filter = CATS[(i + (e.key === 'ArrowRight' ? 1 : CATS.length - 1)) % CATS.length].id;
-  renderFilters(); renderServices();
-  $(`[data-f="${filter}"]`).focus();
 });
 $('#form').addEventListener('submit', submit);
 $('#waGo').addEventListener('click', () => { saveHistory(); setTimeout(() => close('#waModal'), 300); });
