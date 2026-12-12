@@ -167,6 +167,7 @@ function buildMessage(b) {
     '',
     ...b.items.map(id => '• ' + item(id).name + ' (RM' + item(id).price + ')'),
     '',
+    ...(b.outlet ? ['Outlet: ' + b.outlet] : []),
     'Date: ' + prettyDate(b.date),
     'Time: ' + prettyTime(b.time),
     'Name: ' + b.name
@@ -184,6 +185,7 @@ async function submit(e) {
     phone: $('#fPhone').value.trim(),
     date: $('#fDate').value,
     time: $('#fTime').value,
+    outlet: $('#fOutlet') ? $('#fOutlet').value : '',
     note: $('#fNote').value.trim(),
     items: [...picked]
   };
@@ -197,6 +199,7 @@ async function submit(e) {
   const firstBad = fields.find(f => f[1]);
   const err = firstBad ? firstBad[2]
     : !b.items.length ? 'Pick at least one service.'
+    : $('#fOutlet') && !b.outlet ? 'Please choose an outlet.'
     : !b.date ? 'Please pick a date.'
     : b.date < todayLocal() ? 'That date has passed. Please pick another.'
     : !b.time ? 'Please choose a time between 12pm and 9pm.' : '';
@@ -343,6 +346,14 @@ menu.addEventListener('click', () => {
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
 /* ---------- Booking time slots ---------- */
+// Outlets for the booking form: CFG.outlets (list) or the single CFG.outlet.
+function renderOutlets() {
+  const sel = $('#fOutlet');
+  if (!sel) return;
+  const list = (CFG.outlets && CFG.outlets.length ? CFG.outlets : [CFG.outlet]).filter(o => o && o.name);
+  sel.innerHTML = (list.length > 1 ? '<option value="">Choose an outlet</option>' : '') +
+    list.map(o => `<option value="${esc(o.name)}">${esc(o.name)}</option>`).join('');
+}
 function renderSlots() {
   const bk = CFG.booking || { first: '12:00', last: '21:00', step: 30 };
   const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
@@ -364,6 +375,7 @@ $('#fDate').addEventListener('change', renderSlots);
 /* ---------- Init ---------- */
 if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" alt="Flax Hair Studio" class="arch-photo">`; }
 $('#fDate').min = todayLocal();
+renderOutlets();
 renderSlots();
 $('#fPhone').value = store.get('flax.lastPhone', '') || '';
 if (user) $('#fName').value = user.name;
