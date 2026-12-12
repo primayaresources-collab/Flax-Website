@@ -15,13 +15,13 @@ window.FLAX_CONFIG = {
     address: "",          // full street address
     hours: [],            // e.g. ["Mon to Fri: 10am - 10pm", "Sat & Sun: 9am - 10pm"]
     wazeUrl: "https://waze.com/ul?q=Flax%20Hair%20Studio%20Wangsa%20Maju&navigate=yes",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
+    mapsUrl: "https://share.google/ROsFasNuEGQ4anIwj",
     // Google Maps embed: in Google Maps click Share > Embed a map, copy only the src="..." link here.
     mapEmbed: ""
   },
 
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
-  googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
+  googleReviewsUrl: "https://share.google/ROsFasNuEGQ4anIwj",
 
   // Hero photo shown inside the arch at the top of the page (portrait photo works best).
   // Leave empty to show the Flax emblem. e.g. "assets/gallery/hero.jpg"
