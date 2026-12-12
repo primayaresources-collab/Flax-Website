@@ -9,11 +9,14 @@ window.FLAX_CONFIG = {
   // Leave empty and the site runs Google sign-in in preview mode.
   googleClientId: "",
 
+  // Booking time slots (24-hour clock): first slot, last slot, minutes between slots.
+  booking: { first: "12:00", last: "21:00", step: 30 },
+
   // Outlet details. Fill these in from the Google page; empty lines are hidden.
   outlet: {
     name: "Flax Hair Studio Wangsa Maju",
     address: "No 23, Jalan Wangsa Delima 5, Wangsa Maju, 53300, Kuala Lumpur",
-    hours: [],            // e.g. ["Mon to Fri: 10am - 10pm", "Sat & Sun: 9am - 10pm"]
+    hours: ["Monday to Sunday: 11am - 10pm", "Walk-ins accepted"],
     wazeUrl: "https://waze.com/ul?q=No%2023%2C%20Jalan%20Wangsa%20Delima%205%2C%20Wangsa%20Maju%2C%2053300%20Kuala%20Lumpur&navigate=yes",
     mapsUrl: "https://share.google/ROsFasNuEGQ4anIwj",
     // Google Maps embed: in Google Maps click Share > Embed a map, copy only the src="..." link here.

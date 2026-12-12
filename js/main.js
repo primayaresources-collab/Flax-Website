@@ -199,7 +199,7 @@ function submit(e) {
     : !b.items.length ? 'Pick at least one service.'
     : !b.date ? 'Please pick a date.'
     : b.date < todayLocal() ? 'That date has passed. Please pick another.'
-    : !b.time ? 'Please pick a time.' : '';
+    : !b.time ? 'Please choose a time between 12pm and 9pm.' : '';
   if (err) {
     $('#err').textContent = err;
     if (firstBad) { $(firstBad[0]).focus(); $(firstBad[0]).scrollIntoView({ block: 'center' }); }
@@ -341,9 +341,28 @@ menu.addEventListener('click', () => {
 });
 links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
+/* ---------- Booking time slots ---------- */
+function renderSlots() {
+  const bk = CFG.booking || { first: '12:00', last: '21:00', step: 30 };
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const now = new Date();
+  const isToday = $('#fDate').value === todayLocal();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const cur = $('#fTime').value;
+  let html = '<option value="">Choose a time</option>';
+  for (let t = toMin(bk.first); t <= toMin(bk.last); t += bk.step) {
+    const v = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+    const past = isToday && t <= nowMin;
+    html += `<option value="${v}"${past ? ' disabled' : ''}${v === cur && !past ? ' selected' : ''}>${prettyTime(v)}${past ? ' (passed)' : ''}</option>`;
+  }
+  $('#fTime').innerHTML = html;
+}
+$('#fDate').addEventListener('change', renderSlots);
+
 /* ---------- Init ---------- */
 if (CFG.heroImage) { $('#archIn').innerHTML = `<img src="${esc(CFG.heroImage)}" alt="Flax Hair Studio" class="arch-photo">`; }
 $('#fDate').min = todayLocal();
+renderSlots();
 $('#fPhone').value = store.get('flax.lastPhone', '') || '';
 if (user) $('#fName').value = user.name;
 $('#waFab').href = '#book';
