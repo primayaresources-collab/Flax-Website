@@ -84,19 +84,19 @@ function renderReviews() {
   const list = (CFG.reviews || []).filter(r => r && r.text);
   const url = esc(CFG.googleReviewsUrl || '#');
   const stars = STAR.repeat(5);
-  $('#rev').innerHTML = list.length
-    ? `<div class="reviews">${list.map(r => `
-        <figure class="review">
-          <div class="stars" aria-label="5 out of 5 stars">${stars}</div>
-          <blockquote>${esc(r.text)}</blockquote>
-          <figcaption><span class="avatar">${esc(String(r.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(r.name || 'Google user')}</b>${r.when ? `<small>${esc(r.when)} on Google</small>` : '<small>on Google</small>'}</span></figcaption>
-        </figure>`).join('')}</div>
-       <a class="btn btn-green" href="${url}" target="_blank" rel="noopener">Read all reviews on Google</a>`
-    : `<div class="rev-empty">
-        <div class="stars">${stars}</div>
-        <p>See what our customers say, or leave your own review after your visit.</p>
-        <a class="btn btn-green" href="${url}" target="_blank" rel="noopener">Read our Google reviews</a>
-      </div>`;
+  const card = (r, hidden) => `
+    <figure class="review${r.placeholder ? ' ph' : ''}"${hidden ? ' aria-hidden="true"' : ''}>
+      <div class="stars" aria-label="5 out of 5 stars">${stars}</div>
+      <blockquote>${esc(r.text)}</blockquote>
+      <figcaption><span class="avatar">${esc(String(r.name || '?').charAt(0).toUpperCase())}</span><span><b>${esc(r.name || 'Google user')}</b><small>${r.when ? esc(r.when) + ' on Google' : 'on Google'}</small></span></figcaption>
+    </figure>`;
+  $('#rev').innerHTML = `
+    <div class="rev-top">
+      <div class="stars big" aria-hidden="true">${stars}</div>
+      <p>5-star reviews from our customers on Google.</p>
+    </div>
+    ${list.length ? `<div class="rev-strip" tabindex="0" aria-label="Customer reviews, scrolls automatically. Hover or focus to pause."><div class="rev-track">${list.map(r => card(r)).join('')}${list.map(r => card(r, true)).join('')}</div></div>` : ''}
+    <div class="rev-cta"><a class="btn btn-green" href="${url}" target="_blank" rel="noopener">See all reviews on Google</a></div>`;
 }
 let mode = 'single';
 function renderPicker() {

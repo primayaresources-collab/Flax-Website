@@ -12,7 +12,14 @@ window.FLAX_CONFIG = {
   // Link to the studio's Google Maps / Google Business page (the "Reviews" button opens this).
   googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Flax+Hair+Studio+Wangsa+Maju",
 
-  // Google reviews to show on the site. Copy real 5-star reviews exactly as written on Google.
-  // Example: { name: "Reviewer name", text: "Review text as written on Google", when: "2 weeks ago" }
-  reviews: []
+  // Google reviews shown in the moving reviews strip (at least 5).
+  // Replace each entry with a REAL 5-star review copied exactly from Google (name + text),
+  // then delete the `placeholder: true` line. Placeholders are shown with a dashed outline.
+  reviews: [
+    { name: "Customer name", text: "Paste a real 5-star Google review here.", when: "", placeholder: true },
+    { name: "Customer name", text: "Paste a real 5-star Google review here.", when: "", placeholder: true },
+    { name: "Customer name", text: "Paste a real 5-star Google review here.", when: "", placeholder: true },
+    { name: "Customer name", text: "Paste a real 5-star Google review here.", when: "", placeholder: true },
+    { name: "Customer name", text: "Paste a real 5-star Google review here.", when: "", placeholder: true }
+  ]
 };
