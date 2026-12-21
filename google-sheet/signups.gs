@@ -13,7 +13,7 @@
  */
 
 // Same Google OAuth Client ID as googleClientId in js/config.js.
-const CLIENT_ID = '';
+const CLIENT_ID = '927223107100-lg5g7av25vjh1jgjgbloun8cfsgom0ql.apps.googleusercontent.com';
 
 // The "Flax sign-ups" Google Sheet (the long id in its link). Leave empty only if this script
 // was opened from the Sheet itself (Extensions > Apps Script).
