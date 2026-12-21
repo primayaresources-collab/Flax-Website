@@ -184,3 +184,17 @@ input:focus,textarea:focus{background:var(--sand-3)}
 @media (max-width:560px){.bar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bar-body{padding:14px}.bar-body h3{font-size:18px}.bar-body .btn{font-size:13px;padding:10px 12px}}
 .bar-card.picked{outline:3px solid #fff;outline-offset:-3px}
 .bar-card.picked .btn{background:#000;border-color:#000}
+
+/* ---------- Combined C1 + C2 (homepage): C1 full green hero, C2 cards, green combos and footer ---------- */
+.mix .c2-lead{display:block;color:#fff;font-size:19px;max-width:30em;margin:-8px 0 28px}
+.mix .c-features .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mix .feat{display:flex;flex-direction:column;gap:18px;padding:0;align-items:stretch}
+.mix .feat.flip .feat-media{order:0}
+.mix .feat-media{aspect-ratio:4/5}
+.mix .feat h3{font-size:24px}
+.mix #combos .combo{background:var(--sand-3);color:#000}
+.mix #combos .combo.best{background:var(--green-3);color:#fff;outline:2px solid #fff;outline-offset:-2px}
+.mix .foot{background:var(--green);color:#fff;border:0}
+.mix .foot-in>img{content:url(../assets/logo-white.png)}
+.mix .foot-links a{color:#fff}
+@media (max-width:900px){.mix .c-features .wrap{grid-template-columns:minmax(0,1fr)}}

@@ -10,8 +10,8 @@ Edit `js/config.js`:
 - `googleClientId`: a Google OAuth Web client ID. Add the site's domain under "Authorised JavaScript origins" in Google Cloud Console. While empty, Google sign-up runs in preview mode.
 
 ## Files
-- `index.html` – homepage (design C1)
-- `index-c2.html` – design C2; `index-a.html`, `index-b.html` – earlier designs A and B
+- `index.html` – homepage (C1 and C2 combined: C1 green hero, C2 feature cards, green combos and footer)
+- `index-c.html`, `index-c2.html` – original designs C1 and C2; `index-a.html`, `index-b.html` – earlier designs A and B
 - `css/style.css` – styles (brand green `#173d34`)
 - `js/main.js` – services and prices, WhatsApp booking, Google sign-up
 - `assets/` – logo and mark (white and green, transparent)
