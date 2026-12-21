@@ -2,8 +2,8 @@
  * Flax Hair Studio — save website sign-ups to this Google Sheet.
  *
  * Setup (one time):
- * 1. Open the "Flax sign-ups" Google Sheet > Extensions > Apps Script.
- * 2. Delete what is there, paste this whole file, and click Save.
+ * 1. Go to script.google.com > New project (or open the Sheet > Extensions > Apps Script).
+ * 2. Delete what is there, paste this whole file, and click Save. SHEET_ID below points at the Sheet.
  * 3. Put the website's Google Client ID in CLIENT_ID below (same value as googleClientId in js/config.js).
  * 4. Deploy > New deployment > type "Web app". Execute as: Me. Who has access: Anyone. Click Deploy and allow access.
  * 5. Copy the Web app URL (ends in /exec) into signupSheetUrl in js/config.js.
@@ -14,6 +14,10 @@
 
 // Same Google OAuth Client ID as googleClientId in js/config.js.
 const CLIENT_ID = '';
+
+// The "Flax sign-ups" Google Sheet (the long id in its link). Leave empty only if this script
+// was opened from the Sheet itself (Extensions > Apps Script).
+const SHEET_ID = '1oT7Ppydv4HYrFDAbqtZjncfqAdwOlT4uPU2MafPxYVE';
 
 const SHEET_NAME = 'Sign ups';
 const HEADERS = ['First sign-up', 'Name', 'Email', 'Last sign-in', 'Sign-ins', 'Page'];
@@ -72,7 +76,7 @@ function saveSignup_(user, page) {
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
