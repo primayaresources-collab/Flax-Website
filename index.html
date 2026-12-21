@@ -10,83 +10,61 @@
 <link rel="icon" type="image/png" href="assets/mark-green.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style-c.css">
 </head>
 <body>
 
-<header class="nav" id="top">
+<div class="announce" id="top"><span>Book your next cut on WhatsApp in under a minute.</span> <a href="#book">Book now</a></div>
+<header class="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="brand" aria-label="Flax Hair Studio home"><img src="assets/logo-white.png" alt="Flax Hair Studio" width="150" height="43"></a>
+    <a href="#top" class="brand" aria-label="Flax Hair Studio home"><img src="assets/logo-green.png" alt="Flax Hair Studio" width="150" height="43"></a>
     <nav class="links" id="links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#combos">Combos</a>
+      <a href="#barbers">Barbers</a>
       <a href="#gallery">Gallery</a>
+      <a href="#outlet">Outlet</a>
+      <a href="#faq">FAQ</a>
       <a href="#reviews">Reviews</a>
       <a href="#book">Book</a>
     </nav>
     <div class="nav-act">
       <div id="account"></div>
-      <a href="#book" class="btn btn-white sm">Book now</a>
+      <a href="#book" class="btn btn-green sm">Book now</a>
       <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="where">Barber and grooming studio in Wangsa Maju</p>
-        <h1><span>Sharp cuts.</span><span>Gentleman's</span><span>standard.</span></h1>
-        <p class="lead">Haircuts, beard work and scalp treatments for men who like to look sharp. Pick your service, send it on WhatsApp, take your seat.</p>
-        <div class="cta">
-          <a href="#book" class="btn btn-white">Book on WhatsApp</a>
-          <a href="#services" class="btn btn-line">See the price list</a>
-        </div>
-      </div>
-      <div class="arch" id="arch">
-        <div class="arch-in" id="archIn">
-          <svg viewBox="0 0 400 400" class="ring" aria-hidden="true">
-            <defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
-            <text><textPath href="#circ" textLength="1065">FLAX HAIR STUDIO  ✦  CUT  ✦  SHAVE  ✦  TREAT  ✦  WANGSA MAJU  ✦  </textPath></text>
-          </svg>
-          <img src="assets/mark-white.png" alt="" class="mark">
-        </div>
-        <div class="arch-badge"><b>RM35</b><span>Haircut</span></div>
-      </div>
+  <section class="c-hero">
+    <div class="c-media" id="heroMedia">
+      <div class="c-ph"></div>
     </div>
-    <div class="wrap"><div class="hero-strip">
-      <span><b>Haircut</b> from RM35</span>
-      <span><b>Book</b> on WhatsApp</span>
-      <span><b>Wangsa Maju</b>, Kuala Lumpur</span>
-    </div></div>
-  </section>
-
-  <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
-
-  <section class="band mint" id="about">
-    <div class="wrap about">
-      <div class="about-head">
-        <h2>About us</h2>
-        <p class="about-lead">A good haircut should make you stand a little taller.</p>
-        <img src="assets/mark-green.png" alt="" class="about-mark">
-      </div>
-      <div class="about-story">
-        <p>That was the whole idea behind Flax. Not just a quick trim and a mirror, but a seat where you can slow down, say what you want, and walk out looking like the best version of yourself.</p>
-        <p>So we built a studio in Wangsa Maju for men at every stage of life: the student before his first interview, the father fitting in a cut between school runs, the regular who just wants "the usual". Every one of them gets the same care.</p>
-        <p>Clean tools, honest prices, a cold towel after every shave, and a barber who listens. That is the Flax standard.</p>
-        <ul class="values">
-          <li><b>We listen first</b><span>Your cut starts with a conversation, not the clippers.</span></li>
-          <li><b>Honest prices</b><span>Every price is on the list. No surprises at the counter.</span></li>
-          <li><b>Clean and careful</b><span>Fresh towels and clean tools for every customer.</span></li>
-        </ul>
+    <div class="c-hero-copy">
+      <p class="where">Flax Hair Studio, Wangsa Maju</p>
+      <h1>Look sharp.<br>Leave sharper.</h1>
+      <div class="cta">
+        <a href="#book" class="btn btn-white">Book on WhatsApp</a>
+        <a href="#services" class="btn btn-glass">See prices</a>
       </div>
     </div>
   </section>
 
-  <section class="band light" id="services">
+  <section class="c-intro" id="about">
+    <div class="wrap">
+      <h2>Grooming made easy, from first cut to full refresh.</h2>
+      <p>Flax is a men's studio in Wangsa Maju built around one idea: a good haircut should make you stand a little taller. Take a seat, say what you want, and let a barber who listens do the rest.</p>
+    </div>
+  </section>
+
+  <section class="c-features">
+    <div class="wrap" id="feat"></div>
+  </section>
+
+  <section class="band mint" id="services">
     <div class="wrap">
       <div class="head">
         <h2>Price list</h2>
@@ -96,7 +74,7 @@
     </div>
   </section>
 
-  <section class="band dark" id="combos">
+  <section class="band light" id="combos">
     <div class="wrap">
       <div class="head">
         <h2>Combo packages</h2>
@@ -106,7 +84,7 @@
     </div>
   </section>
 
-  <section class="band light" id="gallery">
+  <section class="band mint" id="gallery">
     <div class="wrap">
       <div class="head">
         <h2>Gallery</h2>
@@ -116,16 +94,26 @@
     </div>
   </section>
 
-  <section class="band mint" id="reviews">
+  <section class="band light" id="reviews">
     <div class="wrap">
       <div class="head">
-        <h2>Reviews on Google</h2>
+        <h2>Real stories from the chair</h2>
       </div>
       <div id="rev"></div>
     </div>
   </section>
 
-  <section class="band light" id="book">
+  <section class="band dark" id="barbers">
+    <div class="wrap">
+      <div class="head">
+        <h2>Your barber</h2>
+        <p id="barMonth"></p>
+      </div>
+      <div class="bar-grid" id="barGrid"></div>
+    </div>
+  </section>
+
+  <section class="band mint" id="book">
     <div class="wrap book">
       <div class="book-copy">
         <h2>Book your slot</h2>
@@ -170,6 +158,16 @@
     </div>
   </section>
 
+  <section class="band light" id="outlet">
+    <div class="wrap">
+      <div class="head">
+        <h2>Visit Flax</h2>
+        <p>Find us in Wangsa Maju. Tap Waze or Google Maps for directions.</p>
+      </div>
+      <div class="outlet" id="outletBox"></div>
+    </div>
+  </section>
+
   <section class="band mint" id="member">
     <div class="wrap member">
       <div>
@@ -179,9 +177,16 @@
       <div class="member-act" id="memberBox"></div>
     </div>
   </section>
+  <section class="band light c-faq" id="faq">
+    <div class="wrap faq-grid">
+      <h2>Questions, answered</h2>
+      <div class="faq"><details><summary>How do I book?</summary><p>Pick your services and a time in the booking form, then tap Continue to WhatsApp. Your booking message is written for you. Send it, and the studio confirms your slot on WhatsApp.</p></details><details><summary>Do I need an account to book?</summary><p>No. Anyone can book on WhatsApp. Signing up with Google only saves your name so your next booking fills itself in.</p></details><details><summary>What is in a combo package?</summary><p>Every combo is a haircut plus one or two treatments, priced RM10 less than booking the same services one by one.</p></details><details><summary>Is the cold towel extra?</summary><p>No. A cold towel comes free with every beard shave (RM25).</p></details><details><summary>Can I add a beard trim to a combo?</summary><p>Yes. Choose your combo, then add any single service, like a beard trim or eyebrow trim, in the same booking.</p></details><details><summary>Where are you, and when are you open?</summary><p>No 23, Jalan Wangsa Delima 5, Wangsa Maju, 53300, Kuala Lumpur. We are open Monday to Sunday, 11am to 10pm, and walk-ins are accepted. Bookings are available from 12pm to 9pm.</p></details></div>
+    </div>
+  </section>
+
   <section class="closer">
-    <img src="assets/mark-white.png" alt="" class="closer-mark">
     <div class="wrap closer-in">
+      <p class="from">Haircut from RM35</p>
       <h2>Your chair is ready.</h2>
       <p>Choose your service and send your booking on WhatsApp in under a minute.</p>
       <a href="#book" class="btn btn-white">Book your slot</a>
@@ -191,7 +196,6 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <img src="assets/logo-white.png" alt="" class="foot-giant" aria-hidden="true">
     <img src="assets/logo-white.png" alt="Flax Hair Studio" width="160" height="46">
     <div class="foot-links">
       <a href="#services">Services</a><a href="#combos">Combos</a><a href="#book">Book</a>
@@ -233,5 +237,6 @@
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
+<script src="js/page-c.js"></script>
 </body>
 </html>

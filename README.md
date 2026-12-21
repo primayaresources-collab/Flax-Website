@@ -1,6 +1,6 @@
 # Flax Hair Studio website
 
-Static site (HTML, CSS, JavaScript). No build step: open `index.html` or host the folder on any static host (GitHub Pages, Netlify, Vercel).
+Static site (HTML, CSS, JavaScript). No build step: open `index.html` or host the folder on any static host. Live on Cloudflare Pages (flax-hair-studio.pages.dev), which deploys this branch on every push.
 
 ## Before going live
 Edit `js/config.js`:
@@ -10,7 +10,8 @@ Edit `js/config.js`:
 - `googleClientId`: a Google OAuth Web client ID. Add the site's domain under "Authorised JavaScript origins" in Google Cloud Console. While empty, Google sign-up runs in preview mode.
 
 ## Files
-- `index.html` – page structure
+- `index.html` – homepage (design C1)
+- `index-c2.html` – design C2; `index-a.html`, `index-b.html` – earlier designs A and B
 - `css/style.css` – styles (brand green `#173d34`)
 - `js/main.js` – services and prices, WhatsApp booking, Google sign-up
 - `assets/` – logo and mark (white and green, transparent)
