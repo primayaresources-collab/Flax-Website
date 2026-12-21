@@ -277,7 +277,7 @@ function loadGoogle() {
 function signIn() {
   const body = $('#gBody'), act = $('#gAct');
   if (gReady) {
-    body.innerHTML = '<p>Continue with your Google account. We only use your name and email to fill in your bookings.</p><div id="gBtn"></div>';
+    body.innerHTML = '<p>Continue with your Google account. We only use your name and email to fill in your bookings and keep our customer list. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p><div id="gBtn"></div>';
     act.innerHTML = '<button class="btn btn-ghost" type="button" data-close>Cancel</button>';
     open('#gModal');
     google.accounts.id.renderButton($('#gBtn'), { theme: 'outline', size: 'large', shape: 'pill', text: 'signup_with', width: 280 });

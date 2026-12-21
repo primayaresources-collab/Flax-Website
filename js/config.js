@@ -7,7 +7,7 @@ window.FLAX_CONFIG = {
   // Google OAuth Client ID (Google Cloud Console > APIs & Services > Credentials > OAuth client ID, type "Web").
   // Add your website's domain under "Authorised JavaScript origins".
   // Leave empty and the site runs Google sign-in in preview mode.
-  googleClientId: "",
+  googleClientId: "927223107100-lg5g7av25vjh1jgjgbloun8cfsgom0ql.apps.googleusercontent.com",
 
   // Google Sheet that keeps every sign-up (name, email, date). Paste the Apps Script Web app URL here
   // (ends in /exec). Setup steps are at the top of google-sheet/signups.gs. Empty: sign-ups stay on the customer's device only.
