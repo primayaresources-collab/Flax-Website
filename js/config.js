@@ -9,6 +9,10 @@ window.FLAX_CONFIG = {
   // Leave empty and the site runs Google sign-in in preview mode.
   googleClientId: "",
 
+  // Google Sheet that keeps every sign-up (name, email, date). Paste the Apps Script Web app URL here
+  // (ends in /exec). Setup steps are at the top of google-sheet/signups.gs. Empty: sign-ups stay on the customer's device only.
+  signupSheetUrl: "https://script.google.com/macros/s/AKfycbycaM0rw1_LN0Co0ZiIYLu2MFEVbVhz42hL0GdrH98V2YItmvasXTEdtEd91HLURk8_bg/exec",
+
   // Booking time slots (24-hour clock): first slot, last slot, minutes between slots.
   booking: { first: "12:00", last: "21:00", step: 30 },
 
