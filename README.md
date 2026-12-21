@@ -8,6 +8,7 @@ Edit `js/config.js`:
 - `reviews`: paste real 5-star Google reviews (name and text exactly as on Google). Empty shows a button to the Google page.
 - `gallery`: put 1 video (MP4) and 6 photos (JPG/WebP) in `assets/gallery/` and write their paths in `js/config.js`. Empty slots show a placeholder.
 - `googleClientId`: a Google OAuth Web client ID. Add the site's domain under "Authorised JavaScript origins" in Google Cloud Console. While empty, Google sign-up runs in preview mode.
+- `signupSheetUrl`: the Apps Script Web app URL (ends in /exec) of the "Flax sign-ups" Google Sheet. Every Google sign-up then adds a row (name, email, date). Setup steps are at the top of `google-sheet/signups.gs`.
 
 ## Files
 - `index.html` – homepage (C1 and C2 combined: C1 green hero, C2 feature cards, green combos and footer)
@@ -18,4 +19,4 @@ Edit `js/config.js`:
 
 Prices and combos live in the `SERVICES` and `COMBOS` arrays at the top of `js/main.js`.
 
-Google sign-up is client-side: it saves the customer's name and email in their browser and pre-fills bookings. Bookings and accounts are not stored on a server.
+Google sign-up saves the customer's name and email in their browser and pre-fills bookings. When `signupSheetUrl` is set, each sign-up is also sent to the studio's Google Sheet; the Apps Script checks the Google sign-in token with Google before saving it. Bookings are not stored on a server.

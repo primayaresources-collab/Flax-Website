@@ -244,8 +244,22 @@ function onGoogle(resp) {
   try {
     const p = decodeJwt(resp.credential);
     setUser({ name: p.name || p.given_name || 'Member', email: p.email || '', picture: p.picture || '' });
+    saveSignup(resp.credential);
     close('#gModal');
   } catch (e) { console.warn('Google sign-in failed', e); }
+}
+// Sends the Google sign-in token to the studio's Google Sheet (see google-sheet/signups.gs).
+// The Sheet checks the token with Google before it saves the name and email.
+function saveSignup(credential) {
+  if (!CFG.signupSheetUrl || !credential) return;
+  try {
+    fetch(CFG.signupSheetUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ credential: credential, page: location.origin + location.pathname })
+    }).catch(e => console.warn('Could not save sign-up', e));
+  } catch (e) { console.warn('Could not save sign-up', e); }
 }
 function loadGoogle() {
   if (!CFG.googleClientId) return;
